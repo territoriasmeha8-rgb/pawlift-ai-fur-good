@@ -2,6 +2,8 @@
 
 A donation planner for rescue clinics. Pick a budget, choose the pets and compare two ways to unlock sponsor money. This is an independent AI Fur Good prototype. The animals, donors and pledges are fictional. There is no payment integration.
 
+[Live app](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/) · [Replay one decision](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#replay) · [Evidence](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#evidence) · [Kaggle notebook](https://www.kaggle.com/code/aleksamirkhanyan/pawlift-forecasting-and-routing-rescue-pledges) · [Browser checks](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/checks.html)
+
 ## Try it
 
 Open `index.html` in a modern browser. All page assets and the trained model are embedded. No server, keys, account, CDN or package installation is needed.
@@ -12,6 +14,9 @@ Open `index.html` in a modern browser. All page assets and the trained model are
 4. In **Rescue desk**, try a bill of RM200 with RM60 left, a RM20 target, a RM30 bonus, four gifts in 24 hours, two in six hours, and two hours remaining. Change the hours to 36. Apply the case, then choose it alone. Try a gift of RM100. Only RM30 fits.
 5. Switch between English and Bahasa Melayu in the main app. The wide-screen **Event view** is a separate English demonstration for a presentation or adoption drive. It starts with fresh data and discards its independent session on exit. On desktop the fragment `#event` opens it directly. This is the view used for the walkthrough.
 6. **Evidence** contains the forecast results and a scenario calculator. The estimates reflect synthetic behavior. They do not predict donations to a real rescue.
+
+7. In **What if others give later?**, compare **No one**, **Likely targets** and **All targets**. Change one pet’s future support to see exactly which bonuses depend on this donor. These hypothetical inputs leave balances untouched.
+8. After a simulated payment, open **Receipts**. Reconcile the sponsor reserve and export a CSV. Editing a case archives it and returns its unused reserve in the simulation. Each replacement receives a fresh bill ID.
 
 ## How it works
 
@@ -26,20 +31,22 @@ Run the cells in `PawLift.ipynb` or run the equivalent Python file. All 31 scala
 ```sh
 python -m pip install -r requirements.txt
 python pawlift.py
+node replay.cjs
 python build.py
 node engine.test.cjs
 node event.test.cjs
+node impact.test.cjs
 node interface.test.cjs
 python test_settlement.py
 ```
 
-The build embeds the exported model and metrics. Regenerate both together. Minor results can vary across scikit-learn releases. The browser tests compare full integer prediction vectors and exact allocations for both strategies. The interface unit test uses a DOM stub. It does not test rendering in a particular browser.
+The build embeds the exported model and metrics. Regenerate both together. Minor results can vary across scikit-learn releases. The browser tests compare full integer prediction vectors and exact allocations for both strategies. The interface unit test uses a DOM stub. For a second check, serve the repository over HTTP and open `checks.html`. Select Run checks to exercise the real page at seven widths. The suite uses isolated simulations and needs no backend. The [supplementary study](VALIDATION.md) changes the donation process, tests a pace baseline and measures the specific contribution of the forecast to tie-breaking.
 
 ## Deployment
 
-Publish the static file `index.html` on a free static host. For GitHub Pages choose the main branch and the /docs folder. A separate flat release with index.html in the root can use that root instead. Serve over HTTPS, keep the link stable through judging and test it in a signed-out tab. Do not enable payments on a client-only page. This is a project demonstration.
+Publish the static file `index.html` on a free static host. For this GitHub Pages release use the main branch and its root. Keep checks.html alongside index.html to run the optional browser suite. Serve over HTTPS, keep the link stable through judging and test it in a signed-out tab. Do not enable payments on a client-only page. This is a project demonstration.
 
-The page is about 3.65 MB uncompressed, or 3.65 GB for 1,000 first loads. Browser inference uses no paid service. [Cloudflare Pages static asset pricing](https://developers.cloudflare.com/pages/functions/pricing/) and [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) support a zero-hosting-cost demo within applicable terms. The fee illustration uses [Stripe Malaysia domestic card pricing](https://stripe.com/en-my/payments/pricing). These are planning assumptions. The [pilot notes](PILOT.md) describe authorizations and costs excluded from the static demo.
+The page is about 0.63 MB uncompressed, or 0.63 GB for 1,000 first loads. The first release was 3.66 MB. Encoding the original portraits as WebP and sharing the same embedded fonts between views reduced the payload by about 83%. The original PNG is kept for provenance and is never fetched by the app. Browser inference uses no paid service. [Cloudflare Pages static asset pricing](https://developers.cloudflare.com/pages/functions/pricing/) and [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) support a zero-hosting-cost demo within applicable terms. The fee illustration uses [Stripe Malaysia domestic card pricing](https://stripe.com/en-my/payments/pricing). These are planning assumptions. The [pilot notes](PILOT.md) describe authorizations and costs excluded from the static demo.
 
 ## Sources and credits
 

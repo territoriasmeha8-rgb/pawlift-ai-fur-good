@@ -6,6 +6,12 @@ A deterministic local planner, two allocation policies, a receipt, editable case
 
 The separate SQLite example in `settlement.py` tests atomic multi-bill changes. It expects a trusted, stored quote, prior payment-provider verification, an immutable sponsor reserve per bill and amounts in RM5 units. It rejects stale revisions, duplicate bill rows, invoice overflow, payment mismatches, expired bonuses and replayed event or charge IDs. Its disbursement rows are simulated allocations, never bank transfers. It is not connected to the static page. Run the tests on disposable data only.
 
+## What a sponsor can inspect
+
+The Receipts view shows a simulated reserve for each bill. Reserved = released + held + returned. Opening amount due = gifts + released + amount still due. The CSV retains earlier bills when a case is replaced. Each new example gets a fresh ID. Money remaining on an archived offer counts as returned. Page views and shares earn nothing. Every change is local and can be discarded.
+
+A small business could sponsor one named invoice with a fixed maximum, a deadline, and an agreed policy for unused funds. A rescue would provide a redacted receipt and a statement reconciling reserved, paid and unused money. A first sponsor test should record how many prospects agree to a fixed cap, how many reserves actually settle and whether sponsors renew. Count no promised or held money in net funding.
+
 ## Proposed live process
 
 1. A participating rescue and clinic verify beneficiary identity, bank details and invoice ownership through a second channel. A reviewer checks for duplicates across rescuers and removes personal details. Sponsor funding must settle before publication. Each promise has its own balance and expiry. Show the terms, unclaimed-balance policy and cancellation rights.

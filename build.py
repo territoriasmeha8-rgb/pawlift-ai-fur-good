@@ -5,11 +5,12 @@ here=Path(__file__).resolve().parent
 def read(f): return (here/f).read_text('utf8')
 css=read('style.css')
 for a in (here).iterdir():
-    if a.suffix in ('.ttf','.png'):
-        mime='font/ttf' if a.suffix=='.ttf' else 'image/png'
+    if a.suffix in ('.ttf','.webp'):
+        mime='font/ttf' if a.suffix=='.ttf' else 'image/webp'
         css=css.replace('assets/'+a.name,'data:'+mime+';base64,'+base64.b64encode(a.read_bytes()).decode())
 js='const trees='+read('model.json')+';\nconst metrics='+read('metrics.json')+';\n'
-for f in ('engine.js','cases.js','board.js','ui.js'):
+js+='const validation='+read('replay.json')+';\n'
+for f in ('engine.js','impact.js','cases.js','board.js','ui.js','tools.js'):
     js+=read(f)+';\n'
 html=read('shell.html').replace('/*STYLE*/',css).replace('/*SCRIPT*/',js)
 licenses=[read('LICENSE')]+[f.read_text('utf8') for f in sorted((here).glob('*OFL.txt'))]

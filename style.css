@@ -53,7 +53,7 @@ main.frame{padding:42px 0 30px}
 .card.chosen{border-color:#ac95db}
 .card.out{background:#ffffff88}
 .card.out .pic{filter:grayscale(.85)}
-.pic{background-image:url(assets/rescues.png);background-size:201% 201%;border-radius:17px;width:95px;aspect-ratio:1;flex:none;display:inline-block}
+.pic{background-image:url(assets/rescues.webp);background-size:201% 201%;border-radius:17px;width:95px;aspect-ratio:1;flex:none;display:inline-block}
 .p1{background-position:100% 0}.p2{background-position:0 100%}.p3{background-position:100% 100%}
 .pic.sm{width:41px;border-radius:13px}
 .pick{border:1.5px solid #c5bdcf;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;align-self:flex-start;flex:none;margin-left:auto}
@@ -151,7 +151,45 @@ tr:last-child td{font-weight:bold;color:var(--purple)}
 #event svg{width:100%;height:auto;min-width:850px}
 #event [data-k]:hover{filter:brightness(.96)}
 #event [data-k]:focus-visible{outline:4px solid #e17d31;outline-offset:1px}
-@font-face{font-family:"DM Sans";src:url(assets/DMSans_700Bold.ttf);font-weight:700}
-@font-face{font-family:"DM Sans";src:url(assets/DMSans_400Regular.ttf)}
 @media(max-width:840px){button[data-a="event"]{display:none}}
 #event svg{max-width:calc(100dvh * 16 / 9)}
+/* Interactive study and sponsor reconciliation */
+.openReplay,.variants,.actions,.barrow,.legend{display:flex;align-items:center;gap:8px}
+.openReplay{justify-content:center;width:100%;color:var(--purple);background:var(--lilac);padding:12px;border-radius:12px;margin:11px 0 0;font-size:14px}
+.openReplay.compact{background:#ffffff0d;border:1px solid #ffffff3d;color:#fff0c7;padding:11px 7px;font-size:13px}
+.callout{padding:12px 16px;background:var(--mint);color:#195a47;border-radius:13px;margin-bottom:13px;font-size:14px}
+.variants{border-radius:14px;background:#f3f0f7;padding:4px;margin:14px 0 9px;gap:3px}
+.variants button{flex:1;min-height:40px;padding:6px;border-radius:10px;color:var(--soft);font-size:13px}
+.variants button[aria-pressed=true]{background:var(--purple);color:white}
+.whatif{text-align:right;margin:10px 0}
+.whatif select{font-weight:bold;font-size:14px;min-width:74px;padding:8px 3px;margin:0}
+.whatif th,.whatif td{padding:7px 3px}
+.whatif small,.accounts small{display:block;color:var(--soft);font-weight:400;white-space:nowrap;font-size:12px;margin-top:4px}
+.whatif .pic.sm{width:31px;border-radius:10px}
+.whatif tr:last-child td,.accounts tr:last-child td,.ablation tr:last-child td{font-weight:400;color:var(--ink)}
+.whatif th .flex,.accounts tbody th,.ablation tbody th{color:var(--ink)}
+.replayResult{padding:16px;border-radius:18px;background:var(--plum);color:white;margin-top:12px}
+.replayResult h3{font:700 23px/1.15 Fraunces;letter-spacing:-.03em}
+.legend{font-size:12px;gap:16px;flex-wrap:wrap;margin:10px 0 14px;color:#eee8fc}
+.legend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;background:#b6a6e3;margin-right:6px}
+.legend span+span:before,.stack i+i{background:var(--sun)}
+.barrow{font-size:13px;display:grid;grid-template-columns:82px 1fr 62px;margin-top:7px}
+.barrow b{text-align:right;color:var(--sun)}
+.stack{background:#ffffff19;display:flex;height:13px;border-radius:5px;overflow:hidden}
+.stack i{background:#b6a6e3}
+.end{text-align:center;margin-top:8px}
+.reportScroll{max-width:100%;overflow-x:auto}
+.accounts{min-width:560px}.ablation{min-width:333px}
+.split>*,.grid>*,.actions>*,.formgrid>*,.barrow>*,.stat,.cards,.presets button,.info,.tabs{min-width:0}
+.stat strong{overflow-wrap:anywhere}
+#math .line b{text-align:right;overflow-wrap:anywhere}
+#math .note{flex-wrap:wrap}
+dialog .alloc .sponsor{color:var(--purple)}
+dialog .section{margin-top:14px}
+#budget .link{min-height:28px}
+.card .details{min-height:24px}.card .pick{width:28px;height:28px}
+@media(max-width:980px){.presets button{font-size:13px;padding:11px 1px}.presets{gap:5px}.amt{font-size:13px}}
+@media(max-width:840px){.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.split{grid-template-columns:minmax(0,1fr)}.top nav{flex-wrap:wrap}.info p{overflow-wrap:anywhere}.mobilebar{bottom:max(10px,env(safe-area-inset-bottom))}.head .info{overflow-wrap:anywhere}.card .pick{width:32px;height:32px}.card .details{min-height:32px}.top nav button{min-height:38px}}
+@media(max-width:570px){dialog{padding:18px}dialog h2{font-size:23px}.whatif select{padding:7px 0;font-size:13px}.whatif .pic.sm{display:none}.whatif th,.whatif td{font-size:12px}.whatif small{font-size:10px}.legend{gap:7px}.barrow{grid-template-columns:74px 1fr 58px}.actions .cta{font-size:14px;padding:12px 4px}.variants button{font-size:12px}.replayResult{padding:13px}.box .line{font-size:14px}#math .thesis{font-size:20px}.header nav{gap:0}.formgrid label{overflow-wrap:anywhere}.top nav button{padding-inline:5px!important}.row .flex{flex-wrap:wrap}}
+@media(max-width:375px){.summary{padding:15px}.presets{gap:3px}.presets button{font-size:12px}.amt{font-size:12px}.amt input{width:32px}.formgrid{gap:8px}.seg button{font-size:12px}.top nav button{font-size:11px}.whatif td,.whatif th{font-size:11px;padding-inline:1px}.replayResult h3{font-size:20px}.stat{padding:10px}.legend{font-size:11px}.replayResult{padding:11px}.intro h1{font-size:31px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}

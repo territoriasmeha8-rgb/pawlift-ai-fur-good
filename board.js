@@ -15,7 +15,7 @@ function Kiosk(engine,seeds,trees,metrics,photo){
   reset()
   const box=(x,y,w,h,fill,r=0,stroke='none',sw=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>'
   function label(x,y,s,size=24,color=ink,bold=true,anchor='start',serif=false){
-    return '<text x="'+x+'" y="'+y+'" fill="'+color+'" font-family="'+(serif?'Fraunces,Georgia':'DM Sans,Arial')+'" font-weight="'+(bold?'700':'400')+'" font-size="'+size+'" text-anchor="'+anchor+'" letter-spacing="'+(serif?-size*.041:0)+'">'+esc(s)+'</text>'
+    return '<text x="'+x+'" y="'+y+'" fill="'+color+'" font-family="'+(serif?'Fraunces,Georgia':'DM,Arial')+'" font-weight="'+(bold?'700':'400')+'" font-size="'+size+'" text-anchor="'+anchor+'" letter-spacing="'+(serif?-size*.041:0)+'">'+esc(s)+'</text>'
   }
   const round=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>'
   const rule=(x,y,w,color=line)=>box(x,y,w,2,color)

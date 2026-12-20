@@ -1,0 +1,193 @@
+{
+  "boards": 10000,
+  "scenarios": {
+    "steady": {
+      "challenges": 29952,
+      "brier": {
+        "deadline": 0.196998,
+        "pace": 0.140259,
+        "forest": 0.159817
+      },
+      "extraRM": {
+        "immediateOnly": 18.1055,
+        "mostNow": 20.1195,
+        "deadline": 20.4345,
+        "pace": 21.379,
+        "protect": 21.231
+      },
+      "protectVsDeadline": {
+        "mean": 0.7965,
+        "low": 0.624,
+        "high": 0.9725,
+        "wins": 520,
+        "ties": 9294,
+        "losses": 186
+      },
+      "protectVsPace": {
+        "mean": -0.148,
+        "low": -0.3115,
+        "high": 0.0175,
+        "wins": 286,
+        "ties": 9385,
+        "losses": 329
+      },
+      "protectVsNow": {
+        "mean": 1.1115,
+        "low": 0.96,
+        "high": 1.3015,
+        "wins": 414,
+        "ties": 9298,
+        "losses": 288
+      },
+      "tieBreak": {
+        "mean": 2.014,
+        "low": 1.805,
+        "high": 2.2315,
+        "wins": 559,
+        "ties": 9384,
+        "losses": 57
+      }
+    },
+    "quiet": {
+      "challenges": 29952,
+      "brier": {
+        "deadline": 0.22673,
+        "pace": 0.195753,
+        "forest": 0.143194
+      },
+      "extraRM": {
+        "immediateOnly": 28.6455,
+        "mostNow": 30.643,
+        "deadline": 30.5395,
+        "pace": 29.85,
+        "protect": 31.281
+      },
+      "protectVsDeadline": {
+        "mean": 0.7415,
+        "low": 0.531,
+        "high": 0.94,
+        "wins": 690,
+        "ties": 8974,
+        "losses": 336
+      },
+      "protectVsPace": {
+        "mean": 1.431,
+        "low": 1.2305,
+        "high": 1.657,
+        "wins": 656,
+        "ties": 9062,
+        "losses": 282
+      },
+      "protectVsNow": {
+        "mean": 0.638,
+        "low": 0.4345,
+        "high": 0.8225,
+        "wins": 477,
+        "ties": 8884,
+        "losses": 639
+      },
+      "tieBreak": {
+        "mean": 1.9975,
+        "low": 1.7855,
+        "high": 2.209,
+        "wins": 546,
+        "ties": 9400,
+        "losses": 54
+      }
+    },
+    "surge": {
+      "challenges": 29952,
+      "brier": {
+        "deadline": 0.195066,
+        "pace": 0.176256,
+        "forest": 0.249414
+      },
+      "extraRM": {
+        "immediateOnly": 9.1405,
+        "mostNow": 10.442,
+        "deadline": 11.0755,
+        "pace": 11.964,
+        "protect": 11.4135
+      },
+      "protectVsDeadline": {
+        "mean": 0.338,
+        "low": 0.1735,
+        "high": 0.489,
+        "wins": 284,
+        "ties": 9581,
+        "losses": 135
+      },
+      "protectVsPace": {
+        "mean": -0.5505,
+        "low": -0.685,
+        "high": -0.4155,
+        "wins": 95,
+        "ties": 9665,
+        "losses": 240
+      },
+      "protectVsNow": {
+        "mean": 0.9715,
+        "low": 0.8205,
+        "high": 1.119,
+        "wins": 283,
+        "ties": 9608,
+        "losses": 109
+      },
+      "tieBreak": {
+        "mean": 1.3015,
+        "low": 1.1165,
+        "high": 1.474,
+        "wins": 375,
+        "ties": 9571,
+        "losses": 54
+      }
+    },
+    "reversal": {
+      "challenges": 29952,
+      "brier": {
+        "deadline": 0.174153,
+        "pace": 0.271859,
+        "forest": 0.279225
+      },
+      "extraRM": {
+        "immediateOnly": 18.439,
+        "mostNow": 20.7205,
+        "deadline": 21.75,
+        "pace": 18.964,
+        "protect": 20.104
+      },
+      "protectVsDeadline": {
+        "mean": -1.646,
+        "low": -1.885,
+        "high": -1.407,
+        "wins": 261,
+        "ties": 9083,
+        "losses": 656
+      },
+      "protectVsPace": {
+        "mean": 1.14,
+        "low": 0.884,
+        "high": 1.384,
+        "wins": 530,
+        "ties": 9161,
+        "losses": 309
+      },
+      "protectVsNow": {
+        "mean": -0.6165,
+        "low": -0.8305,
+        "high": -0.4065,
+        "wins": 269,
+        "ties": 9060,
+        "losses": 671
+      },
+      "tieBreak": {
+        "mean": 2.2815,
+        "low": 2.051,
+        "high": 2.5165,
+        "wins": 614,
+        "ties": 9311,
+        "losses": 75
+      }
+    }
+  }
+}

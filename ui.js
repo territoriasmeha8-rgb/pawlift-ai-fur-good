@@ -20,10 +20,17 @@ const btn=(id,txt,cls='',extra='')=>'<button data-a="'+id+'" class="'+cls+'" '+e
 const kv=(k,v)=>'<div class="line"><span>'+k+'</span><b>'+v+'</b></div>'
 const stat=(k,v)=>'<div class="stat"><div class="caption">'+k+'</div><strong>'+v+'</strong></div>'
 const tags=['give','desk','results','history']
+let accounts=[]
+function addAccount(c){
+  c.ref=accounts.length
+  accounts.push({name:c.name,ref:c.ref,invoice:c.total,opening:c.gap*5,promised:c.bonus*5,donor:0,paid:0,retired:false})
+}
 function init(){
+  accounts=[]
   board=seeds.map(([name,t,mt,place,total,gap,target,bonus,day,recent,hours],i)=>{
     const c={name,t,mt,place,total,gap:gap/5,target:target/5,bonus:bonus/5,day,recent,hours,i,enabled:true}
     c.p=Engine.predict(c,trees)
+    addAccount(c)
     return c
   })
   amount=30;mode='now';logs=[];edit=0;serial++;offer=null
@@ -37,7 +44,7 @@ function toast(t){
 }
 function render(){
   document.documentElement.lang=ms?'ms':'en'
-  if(observer)observer.disconnect()
+  if(observer){observer.disconnect();observer=null}
   const names=[L('Give','Derma'),L('Rescue desk','Pengurusan'),L('Evidence','Kajian'),L('Receipts','Resit')+(logs.length?' ('+logs.length+')':'')]
   $('#top').innerHTML=btn('give',mark+'PawLift','brand')+'<nav>'+tags.map((t,i)=>btn(t,names[i],tab===t?'on':'',tab===t?'aria-current="page"':'')).join('')+'</nav><div class="flex"><span class="chip">'+L('Demo only','Demo sahaja')+'</span>'+btn('lang',ms?'EN':'BM','language','aria-label="'+L('Bahasa Melayu','English')+'"')+'</div>'
   $('#footer').innerHTML='<div class="row"><span>'+L('Fictional rescues and sponsors · No real payments · This tab only','Kes dan penaja rekaan · Tiada bayaran sebenar · Tab ini sahaja')+'</span><div class="flex">'+btn('about',L('About','Info'),'link')+btn('reset',L('Reset demo','Set semula'),'link')+'</div></div>'
@@ -69,7 +76,7 @@ function give(){
   '<div id="quote" aria-live="polite"></div></aside></div>'+btn('jump','','mobilebar','hidden')
   update()
   if('IntersectionObserver' in window){
-    observer=new IntersectionObserver(([e])=>{$('.mobilebar').hidden=e.isIntersecting||e.boundingClientRect.top<0})
+    observer=new IntersectionObserver(([e])=>{const bar=$('.mobilebar');if(bar&&e.target===$('#budget'))bar.hidden=e.isIntersecting||e.boundingClientRect.top<0})
     observer.observe($('#budget'))
   }else $('.mobilebar').hidden=false
 }
@@ -88,7 +95,7 @@ function update(){
     '<div class="row"><div><div class="caption">'+L('Care funded now','Dana terkumpul kini')+'</div><div class="amount">'+rm((q.spent+q.now)*5)+'</div></div>'+btn('why',icon('info')+' '+L('Why this split?','Sebab agihan'),'link')+'</div>'+
     '<div class="breakdown">'+rm(q.spent*5)+L(' from you + ',' daripada anda + ')+rm(q.now*5)+L(' from sponsors',' daripada penaja')+'</div><hr>'+
     board.map((c,i)=>q.x[i]?alloc(c,q.x[i],q.x[i]>=c.target?c.bonus:0):'').join('')+
-    btn('review',L('Review gift','Semak derma')+' '+icon('arrow'),'cta')+ '<div class="tiny safe">'+icon('shield')+L('Simulation only. No money moves.','Simulasi sahaja. Tiada pindahan wang.')+'</div>':btn('reset',L('Reset demo','Set semula demo'),'cta'))
+    replayButton(true)+btn('review',L('Review gift','Semak derma')+' '+icon('arrow'),'cta')+ '<div class="tiny safe">'+icon('shield')+L('Simulation only. No money moves.','Simulasi sahaja. Tiada pindahan wang.')+'</div>':btn('reset',L('Reset demo','Set semula demo'),'cta'))
 }
 function modal(title,body){
   const d=$('#dialog')
@@ -99,7 +106,7 @@ function modal(title,body){
 }
 function details(i){
   const c=board[i]
-  modal(c.name+' · '+c.place,'<div class="flex">'+pic(i)+'<div><h3>'+care(c)+'</h3><p>'+L('Sample clinic bill','Contoh bil klinik')+' PL-0'+(i+1)+'</p><b>'+rm(c.gap*5)+L(' still needed',' masih diperlukan')+'</b></div></div>'+
+  modal(c.name+' · '+c.place,'<div class="flex">'+pic(i)+'<div><h3>'+care(c)+'</h3><p>'+L('Sample clinic bill','Contoh bil klinik')+' '+billId(c.ref)+'</p><b>'+rm(c.gap*5)+L(' still needed',' masih diperlukan')+'</b></div></div>'+
   (c.bonus?'<div class="note">'+L('A local sponsor adds <b>'+rm(5*c.bonus)+'</b> once donors give another <b>'+rm(c.target*5)+'</b> in '+c.hours+' hours. Smaller gifts count toward the same target.','Penaja tempatan menambah <b>'+rm(5*c.bonus)+'</b> apabila penderma memberi <b>'+rm(c.target*5)+'</b> lagi dalam '+c.hours+' jam. Derma kecil turut dikira.')+'</div>'+
   '<div class="stats">'+stat(L('Expiry risk without you','Risiko luput tanpa anda'),pct(risk(c)))+stat(L('Gifts in 24h / last 6h','Derma 24 jam / 6 jam'),c.day+' / '+c.recent)+'</div>'+
   '<p>'+L('The estimate uses recent gifts in this rescue channel and time left. A sudden spike in attention can change the outcome. All history is synthetic.','Anggaran berdasarkan derma terkini dalam saluran ini dan baki masa. Perhatian mendadak boleh mengubah hasil. Semua rekod adalah simulasi.')+'</p>':'<p class="section">'+L('No active sponsor bonus.','Tiada bonus penaja aktif.')+'</p>')+
@@ -107,12 +114,12 @@ function details(i){
 }
 function compare(){
   if(!valid()||!makeQuote().spent)return modal(L('Compare','Banding'),L('Choose a valid amount and at least one rescue first.','Pilih amaun sah dan sekurang-kurangnya satu kes dahulu.'))
-  const a=makeQuote('now'),b=makeQuote('protect')
+  const a=makeQuote('now'),b=makeQuote('protect'),current=mode==='now'?a:b
   const line=(k,q)=>'<tr><td>'+k+'</td><td>'+rm(q.now*5)+'</td><td>'+rm((q.lift*5/Q).toFixed(2))+'</td></tr>'
-  modal(L('Two ways to give','Dua cara menderma'),'<p>'+L('How much sponsor money will your gift unlock immediately? How much might otherwise go unclaimed?','Berapakah bonus yang diperoleh serta-merta? Berapakah yang mungkin luput tanpa bantuan anda?')+'</p>'+
+  modal(L('Two ways to give','Dua cara menderma'),compareLead(a,b)+'<p>'+L('How much sponsor money will your gift unlock immediately? How much might otherwise go unclaimed?','Berapakah bonus yang diperoleh serta-merta? Berapakah yang mungkin luput tanpa bantuan anda?')+'</p>'+
   '<table><tr><th>'+L('Strategy','Strategi')+'</th><th>'+L('Bonus now','Kini')+'</th><th>'+L('Est. extra by expiry','Anggaran tambahan')+'</th></tr>'+line(L('Most now','Maksimum kini'),a)+line(L('Protect','Lindungi'),b)+'</table>'+
-  '<p>'+L('The second figure estimates how much of the bonus depends on you. Never add the two columns. The estimate assumes other gifts stay the same.','Lajur kedua amaun menganggarkan bonus yang bergantung pada anda. Jangan campurkan kedua-dua angka. Derma lain diandaikan kekal sama.')+'</p><hr><h3>'+policy()+'</h3>'+
-  board.map((c,i)=>{const x=makeQuote().x[i];return !x?'':kv(c.name+' · '+rm(5*x),c.bonus?pct(risk(c))+' → '+pct(c.p[Math.max(0,c.target-x)]/Q):L('Direct','Terus'))}).join('')+
+  '<p class="caption">'+L('These columns overlap. Never add them. The estimate assumes other gifts stay the same.','Angka bertindih. Jangan jumlahkannya. Derma lain diandaikan kekal sama.')+'</p>'+replayButton()+'<hr><h3>'+policy()+'</h3>'+
+  board.map((c,i)=>{const x=current.x[i];return !x?'':kv(c.name+' · '+rm(5*x),c.bonus?pct(risk(c))+' → '+pct(c.p[Math.max(0,c.target-x)]/Q):L('Direct','Terus'))}).join('')+
   '<p class="caption">'+L('Simulated risk of sponsor expiry before → after your gift. Predictions come from 16 trees running on your device.','Risiko tajaan luput sebelum → selepas derma. Ramalan daripada 16 pepohon pada peranti anda.')+'</p>'+btn(mode==='now'?'protect':'now',mode==='now'?L('Switch to Protect pledges','Tukar ke Lindungi tajaan'):L('Switch to Most now','Tukar ke Maksimum kini'),'cta primary'))
 }
 function review(){
@@ -129,22 +136,27 @@ function pay(){
   const {q}=offer
   offer=null
   const next=Engine.commit(board,amount/5,mode,q)
-  logs.unshift({id:logs.length+1,mode,donor:q.spent*5,sponsor:q.now*5,lines:board.map((c,i)=>({i,name:c.name,donor:q.x[i]*5,bonus:(c.bonus-next[i].bonus)*5,remaining:next[i].gap*5})).filter(a=>a.donor>0)})
+  board.forEach((c,i)=>{
+    const line=accounts[c.ref]
+    line.donor+=q.x[i]*5
+    line.paid+=(c.bonus-next[i].bonus)*5
+  })
+  logs.unshift({id:logs.length+1,mode,donor:q.spent*5,sponsor:q.now*5,lines:board.map((c,i)=>({i,ref:c.ref,name:c.name,donor:q.x[i]*5,bonus:(c.bonus-next[i].bonus)*5,remaining:next[i].gap*5})).filter(a=>a.donor>0)})
   board=next;serial++;render();receipt(0,true)
 }
 function receipts(){
-  $('#main').innerHTML=intro(L('Demo ledger','Lejar demo'),L('Your receipts','Resit anda'),L('These simulations live in this tab until reload or reset.','Simulasi disimpan dalam tab ini sehingga dimuat semula atau ditetapkan semula.'))+
-  '<div class="box">'+(logs.length?logs.map((r,i)=>'<div class="row log"><div><b>#'+r.id+' · '+r.lines.map(l=>l.name).join(', ')+'</b><div class="caption">'+rm(r.donor)+' + '+rm(r.sponsor)+L(' sponsor funds',' tajaan')+'</div></div>'+btn('receipt'+i,L('View','Lihat'),'outline')+'</div>').join(''):'<p>'+L('No gifts yet.','Belum ada derma.')+'</p>')+'</div>'+btn('give',L('Back to giving','Kembali menderma'),'cta primary')
+  $('#main').innerHTML=intro(L('Demo ledger','Lejar demo'),L('Receipts & sponsor report','Resit dan laporan penaja'),L('These simulations live in this tab until reload or reset.','Simulasi disimpan dalam tab ini sehingga dimuat semula atau ditetapkan semula.'))+
+  sponsorPanel()+'<div class="box section"><h3>'+L('Gift history','Rekod derma')+'</h3>'+(logs.length?logs.map((r,i)=>'<div class="row log"><div><b>#'+r.id+' · '+r.lines.map(l=>l.name).join(', ')+'</b><div class="caption">'+rm(r.donor)+' + '+rm(r.sponsor)+L(' sponsor funds',' tajaan')+'</div></div>'+btn('receipt'+i,L('View','Lihat'),'outline')+'</div>').join(''):'<p>'+L('No gifts yet.','Belum ada derma.')+'</p>')+'</div>'+btn('give',L('Back to giving','Kembali menderma'),'cta primary')
 }
 function receipt(i,fresh=false){
   const r=logs[i]
   modal(L('Demo receipt','Resit demo')+' #'+r.id,(fresh?'<div class="success">'+icon('check')+L('Your simulated gift is recorded.','Simulasi derma direkodkan.')+'</div>':'')+'<div class="stats">'+stat(L('You gave','Derma anda'),rm(r.donor))+stat(L('Sponsors added','Tajaan'),rm(r.sponsor))+'</div>'+
-  r.lines.map(l=>'<div class="row log"><div class="flex">'+pic(l.i,true)+'<div><b>'+l.name+'</b><div class="caption">'+(l.remaining?rm(l.remaining)+L(' left',' lagi'):L('Fully funded','Dibiayai penuh'))+'</div></div><b>'+rm(l.donor)+' + '+rm(l.bonus)+'</b></div>').join('')+
-  kv(L('Total care funded','Jumlah dana'),rm(r.donor+r.sponsor))+'<p class="caption">'+L('Demo only. No money moved. This is not a tax receipt.','Demo sahaja. Tiada wang dipindahkan. Ini bukan resit cukai.')+'</p>'+btn('save'+i,L('Download receipt','Muat turun resit'),'cta primary')+btn('close',L('Done','Selesai'),'cta'))
+  r.lines.map(l=>'<div class="row log"><div class="flex">'+pic(l.i,true)+'<div><b>'+l.name+'</b><div class="caption">'+billId(l.ref)+' · '+(l.remaining?rm(l.remaining)+L(' left',' lagi'):L('Fully funded','Dibiayai penuh'))+'</div></div><b>'+rm(l.donor)+' + '+rm(l.bonus)+'</b></div>').join('')+
+  kv(L('Total care funded','Jumlah dana'),rm(r.donor+r.sponsor))+'<p class="caption">'+L('Demo only. No money moved. This is not a tax receipt.','Demo sahaja. Tiada wang dipindahkan. Ini bukan resit cukai.')+'</p>'+btn('save'+i,L('Download receipt','Muat turun resit'),'cta primary')+btn('history',L('See sponsor report','Lihat laporan penaja'),'cta')+btn('close',L('Done','Selesai'),'cta'))
 }
 function download(i){
   const log=logs[i]
-  const txt='PAWLIFT / DEMO ONLY / NO MONEY MOVED / NOT A TAX RECEIPT\n#'+log.id+'   '+log.mode+'\n\n'+log.lines.map(l=>l.name+'    Donor RM'+l.donor+'    Sponsor RM'+l.bonus+'    Outstanding RM'+l.remaining).join('\n')+'\n\nTotal allocated RM'+(log.donor+log.sponsor)
+  const txt='PAWLIFT / DEMO ONLY / NO MONEY MOVED / NOT A TAX RECEIPT\n#'+log.id+'   '+log.mode+'\n\n'+log.lines.map(l=>billId(l.ref)+' '+l.name+'    Donor RM'+l.donor+'    Sponsor RM'+l.bonus+'    Outstanding RM'+l.remaining).join('\n')+'\n\nTotal allocated RM'+(log.donor+log.sponsor)
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='PawLift-demo-'+log.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function field(k,label,n,min,max,step=1){
@@ -196,29 +208,34 @@ function evidence(){
   '<table><tr><th>'+L('Method','Kaedah')+'</th><th>'+L('Now','Kini')+'</th><th>'+L('Extra','Tambahan')+'</th></tr>'+
   rows.map(([k,n])=>'<tr><td>'+n+'</td><td>'+p[k][0].toFixed(2)+'</td><td>'+p[k][1].toFixed(2)+'</td></tr>').join('')+'</table><p class="prose">'+
   L('Protect preserved RM0.97 more per board than Most now on average (95% bootstrap interval RM0.61–1.32). They tied 91.7% of the time. Protect closed fewer bills immediately.','Lindungi mengekalkan tambahan RM0.97 secara purata berbanding Maksimum kini (selang bootstrap 95% RM0.61–1.32). Keputusan sama dalam 91.7% kes. Lebih sedikit bil selesai serta-merta.')+'</p></article></div>'+
-  '<div class="box section"><h3>'+L('Monthly scenario · 1,000 active users','Senario bulanan · 1,000 pengguna aktif')+'</h3><p class="sub">'+L('Adjust the assumptions. No observed conversion rate or committed sponsors.','Ubah andaian. Tiada kadar penukaran sebenar atau penaja terikat.')+'</p><div class="split section"><form id="cost" class="formgrid">'+
-  field('donors',L('Donors per 1,000','Penderma per 1,000'),20,0,1000)+field('gift',L('Mean gift (RM)','Purata derma (RM)'),25,5,500,5)+field('pool',L('Sponsor pool (RM)','Dana tajaan (RM)'),300,0,100000)+field('use',L('Pool released (%)','Dana digunakan (%)'),80,0,100)+'</form><div id="math" aria-live="polite"></div></div><hr><p class="caption">'+
-  L('The static demo runs locally without paid inference. One domestic card payment per donor at 3% + RM1, sponsor transfer assumed free. Excludes operations, disputes, tax and a production backend.','Demo statik berjalan tanpa inferens berbayar. Satu bayaran kad tempatan setiap penderma pada 3% + RM1, pindahan tajaan diandaikan percuma. Operasi, pertikaian, cukai dan pelayan sebenar dikecualikan.')+'</p></div>'+
+  ablation()+'<div class="box section"><h3>'+L('Monthly scenario · 1,000 active users','Senario bulanan · 1,000 pengguna aktif')+'</h3><p class="sub">'+L('Adjust the assumptions. No observed conversion rate or committed sponsors.','Ubah andaian. Tiada kadar penukaran sebenar atau penaja terikat.')+'</p><div class="split section"><form id="cost" class="formgrid">'+
+  field('donors',L('Donors per 1,000','Penderma per 1,000'),20,0,1000)+field('gift',L('Mean gift (RM)','Purata derma (RM)'),25,5,500,5)+field('pool',L('Sponsor pool (RM)','Dana tajaan (RM)'),300,0,100000)+field('use',L('Pool released (%)','Dana digunakan (%)'),80,0,100)+field('fixed',L('Monthly operating cost (RM)','Kos operasi bulanan (RM)'),100,0,100000)+field('bills',L('Total bill capacity (RM)','Had jumlah bil (RM)'),1000,0,1000000)+'</form><div id="math" aria-live="polite"></div></div><hr><p class="caption">'+
+  L('The static demo runs locally without paid inference. One domestic card payment per donor at 3% + RM1, sponsor transfer assumed free. Operating cost is a scenario input. Assumes fresh offers and sufficient eligible pledges. Excludes disputes and tax.','Demo statik berjalan tanpa inferens berbayar. Satu bayaran kad tempatan setiap penderma pada 3% + RM1, pindahan tajaan diandaikan percuma. Kos operasi ialah andaian. Tawaran baharu yang mencukupi diandaikan. Pertikaian dan cukai dikecualikan.')+'</p></div>'+
   '<p class="caption section">'+L('Sources','Sumber')+' · <a href="https://pawsitivevibesborneo.com/fundraisers/" target="_blank" rel="noopener noreferrer">Pawsitive Vibes Kuching</a> · <a href="https://stripe.com/en-my/payments/pricing" target="_blank" rel="noopener noreferrer">Stripe Malaysia</a> · <a href="https://developers.cloudflare.com/pages/functions/pricing/" target="_blank" rel="noopener noreferrer">Cloudflare Pages</a></p>'
   math()
 }
 function math(){
   const f=$('#cost')
   if(!f.checkValidity()){$('#math').textContent=L('Check the ranges.','Semak julat.');return}
-  const [n,g,p,u]=[...new FormData(f).values()].map(Number),gross=n*g,match=n?p*u/100:0,fee=n*(.03*g+1)
-  $('#math').innerHTML=kv(L('Donors + sponsors','Penderma + penaja'),rm(gross)+' + '+rm(match.toFixed(2)))+kv(L('Card fees','Caj kad'),rm(fee.toFixed(2)))+kv(L('Demo hosting + inference','Hosting demo + inferens'),'RM0')+'<div class="note row"><b>'+L('Net after fees','Bersih')+'</b><span class="thesis">'+rm((gross+match-fee).toFixed(2))+'</span></div>'
+  const [n,g,p,u,fixed=100,bills=1000]=[...new FormData(f).values()].map(Number),gross=n*g,match=n?p*u/100:0,fee=n*(.03*g+1)
+  if(gross+match>bills){$('#math').textContent=L('Gifts and bonuses exceed available bills. Reduce the scenario or raise bill capacity.','Derma dan bonus melebihi jumlah bil. Kurangkan amaun atau naikkan had bil.');return}
+  if(match>gross*16){$('#math').textContent=L('A target of at least RM5 and a bonus of at most RM80 limit sponsor release to 16 times new gifts for fresh offers.','Sasaran minimum RM5 dan bonus maksimum RM80 mengehadkan tajaan kepada 16 kali derma baharu.');return}
+  $('#math').innerHTML=kv(L('Donors + sponsors','Penderma + penaja'),rm(gross)+' + '+rm(match.toFixed(2)))+kv(L('Card fees','Caj kad'),rm(fee.toFixed(2)))+kv(L('Demo hosting + inference','Hosting demo + inferens'),'RM0')+'<div class="note row"><b>'+L('Net after fees','Bersih')+'</b><span class="thesis">'+rm((gross+match-fee).toFixed(2))+'</span></div>'+kv(L('After operating cost','Selepas kos operasi'),rm((gross+match-fee-fixed).toFixed(2)))+kv(L('Without sponsors, after costs','Tanpa penaja, selepas kos'),rm((gross-fee-fixed).toFixed(2)))+kv(L('Donors to cover costs without sponsors','Penderma untuk menampung kos tanpa penaja'),Math.ceil(fixed/(g*.97-1)))
 }
 $('#main').addEventListener('input',e=>{
   if(e.target.id==='amount'){amount=/^\d+$/.test(e.target.value)?Number(e.target.value):0;update()}
   else if(tab==='desk')forecast()
   else if(tab==='results')math()
 })
+$('#dialog').addEventListener('change',e=>{
+  if(e.target.dataset?.later!==undefined)changeFuture(e.target)
+})
 document.addEventListener('submit',e=>{
   e.preventDefault()
   if(e.target.id==='editor'){
     const c=forecast()
     if(!c)return
-    board[edit]=c;serial++;tab='give';if(!valid())amount=30
+    accounts[board[edit].ref].retired=true;addAccount(c);board[edit]=c;serial++;tab='give';if(!valid())amount=30
     render();scrollTo(0,0);toast(L('Test case updated','Kes dikemas kini'))
   }
 })
@@ -227,6 +244,9 @@ document.addEventListener('click',e=>{
   if(!el||el.disabled)return
   const a=el.dataset.a, i=Number(a.replace(/\D/g,'')),d=$('#dialog')
   if(a==='confirm'){pay();return}
+  if(a==='export'){exportLedger();return}
+  if(a==='future'){future();return}
+  if(a==='none'||a==='likely'||a==='full'){future(a);return}
   if(a.startsWith('save')){download(i);return}
   if(d.open){d.close();offer=null}
   if(a==='close')return
@@ -252,18 +272,31 @@ document.addEventListener('click',e=>{
   const focus=document.querySelector('[data-a="'+a+'"]')
   if(focus)focus.focus({preventScroll:true})
 })
-init();render();if(location.hash==='#event'&&innerWidth>840)openBoard()
+function startApp(){init();render();if(location.hash==='#event'&&innerWidth>840)openBoard()
+  if(location.hash==='#replay')future()
+  if(location.hash==='#evidence'){tab='results';render()}
+  if(location.hash==='#report'){tab='history';render()}
+}
 function openBoard(){
   const img=getComputedStyle($('.pic')).backgroundImage.slice(4,-1).replaceAll('"','').replaceAll("'",'')
   const kiosk=Kiosk(Engine,seeds,trees,metrics,img)
   const box=document.createElement('div');box.id='event';document.body.append(box)
+  const before=document.activeElement
+  const siblings=[...document.querySelectorAll('header,main,footer')]
+  siblings.forEach(el=>el.inert=true)
+  box.setAttribute('role','dialog');box.setAttribute('aria-label','Rescue event demo');box.setAttribute('aria-modal','true')
   box.innerHTML=kiosk.render()
   document.body.style.overflow='hidden'
-  function leave(){document.body.style.overflow='';box.remove();document.removeEventListener('keydown',onkey)}
+  box.querySelector('[data-k]')?.focus()
+  function leave(){document.body.style.overflow='';box.remove();siblings.forEach(el=>el.inert=false);document.removeEventListener('keydown',onkey);before?.focus()}
   function choose(e){
     const k=e.target.closest('[data-k]')?.getAttribute('data-k')
     if(k==='exit'){leave();return}
-    if(k&&kiosk.send(k))box.innerHTML=kiosk.render()
+    if(k&&kiosk.send(k)){
+      box.innerHTML=kiosk.render()
+      const controls=[...box.querySelectorAll('[data-k]')]
+      ;(controls.find(el=>el.getAttribute('data-k')===k) || controls[0])?.focus({preventScroll:true})
+    }
   }
   function onkey(e){
     if(e.key==='Escape')leave()

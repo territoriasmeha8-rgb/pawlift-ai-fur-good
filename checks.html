@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawLift | Browser checks</title>
+<style>
+*{box-sizing:border-box}body{background:#faf8f2;font:16px/1.5 system-ui;color:#241e3d;margin:0 auto;padding:32px 5%;max-width:1040px}
+a{color:#6440ad}h1{font: bold 2.25em/1.2 Georgia;margin:25px 0 0}p{max-width:720px}
+ol{padding:0;list-style:none}li{margin-top:8px;background:white;padding:12px 18px;border-radius:15px;border:1px solid #eee8fc}
+.ok{color:#196951}.fail{color:#9d2925}button{border:none;background:#6440ad;color:white;font:bold 16px system-ui;padding:12px 18px;border-radius:13px;cursor:pointer}
+button:disabled{opacity:.6}iframe{display:block;border:none;height:844px}#viewport{overflow:auto}
+</style></head>
+<body>
+<a href="./">← PawLift</a>
+<h1>Browser checks</h1>
+<p>Test both languages, the replay, gift review, sponsor balances and monthly costs at seven screen widths. Every test starts a separate simulation. Your existing demo stays untouched. These checks run in your browser and send no results to a server.</p>
+<button id="run">Run checks</button>
+<p aria-live="polite" id="status">Ready</p><ol id="results"></ol><div id="viewport"></div>
+<script>
+const find=s=>document.getElementById(s)
+async function check(width){
+  const frame=document.createElement('iframe')
+  frame.width=width
+  frame.title='PawLift test at '+width+' CSS pixels'
+  const loaded=new Promise((resolve,reject)=>{
+    frame.onload=resolve
+    frame.onerror=()=>reject(Error('Could not load the app'))
+  })
+  frame.src='./index.html'
+  find('viewport').replaceChildren(frame)
+  await loaded
+  const doc=frame.contentDocument
+  const get=s=>doc.querySelector(s)
+  const check=(ok,msg)=>{if(!ok)throw Error(msg)}
+  const click=key=>{
+    const el=(get('dialog[open]')||doc).querySelector('[data-a="'+key+'"]')
+    check(el&&!el.disabled,'Missing button '+key)
+    el.click()
+  }
+  const see=(key,value)=>check(get(key)?.textContent.includes(value),'Expected '+value+' in '+key)
+  const input=(sel,v,kind='input')=>{
+    const field=get(sel)
+    field.value=v
+    field.dispatchEvent(new frame.contentWindow.Event(kind,{bubbles:true}))
+  }
+  function layout(view){
+    const nodes=doc.querySelectorAll('html,dialog[open],#budget,.card,.box,nav,.whatif,.presets,.actions,.formgrid,.intro,.alloc,.summary .seg')
+    for(const el of nodes){
+      if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)
+        throw Error(view+' overflow in '+(el.className||el.tagName)+' ('+el.scrollWidth+' / '+el.clientWidth+')')
+    }
+  }
+  await doc.fonts.ready
+  check(frame.contentWindow.innerWidth===width,'Unexpected viewport')
+  see('#quote','RM85')
+  layout('Give')
+  click('future');layout('Replay');see('#outcome','Protect saves RM30 more')
+  click('none');see('#outcome','Most now saves RM5 more')
+  input('[data-later="1"]',4,'change');see('#outcome','RM35 without you')
+  click('full');see('#outcome','two routes tie')
+  click('protect');click('review');layout('Review');click('confirm');see('dialog','RM80')
+  click('history');layout('Receipts');see('main','RM35');see('main','RM50')
+  click('desk');layout('Desk');click('edit1');input('[name=recent]',17);see('#err','cannot exceed')
+  input('[name=recent]',2);input('[name=hours]',2);get('#editor').requestSubmit()
+  see('#main','One gift')
+  click('history');see('main','PL-05');see('main','Replaced')
+  click('results');layout('Evidence');see('#math','RM605.00')
+  input('[name=bills]',100);see('#math','exceed')
+  input('[name=bills]',1000);input('[name=donors]',0);see('#math','RM-100.00')
+  click('lang');layout('BM evidence');see('main','Adakah ramalan membantu')
+  click('history');layout('BM receipts');click('give');layout('BM donor view')
+  click('reset');click('restart');click('future');layout('BM replay');see('#outcome','RM30 lagi')
+  click('now');click('lang');click('case0');click('only0');see('#quote','RM20 stays with you')
+  click('review');click('confirm');see('dialog','PL-01');click('close')
+  if(width>840){
+    click('event');see('#event','RM85');check(get('main').inert,'Event focus guard missing')
+    get('[data-k=exit]').dispatchEvent(new frame.contentWindow.MouseEvent('click',{bubbles:true}))
+    check(!get('main').inert,'Event view did not exit')
+  }
+}
+find('run').onclick=async()=>{
+  const widths=[320,360,390,768,850,1024,1366]
+  find('run').disabled=true
+  find('results').replaceChildren()
+  let passed=0
+  for(const w of widths){
+    find('status').textContent='Checking '+w+' px…'
+    const line=document.createElement('li')
+    try{
+      await check(w)
+      line.className='ok'
+      line.textContent=w+' px · Passed'
+      passed++
+    }catch(error){
+      line.className='fail'
+      line.textContent=w+' px · '+error.message
+    }
+    find('results').append(line)
+    find('viewport').replaceChildren()
+  }
+  find('run').disabled=false
+  find('status').textContent=passed+' of '+widths.length+' widths passed'
+}
+</script></body></html>
