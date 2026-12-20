@@ -51,11 +51,11 @@ function outcome(a,b){
 }
 function sponsorPanel(){
   const t=Impact.ledger(accounts)
-  const rows=accounts.map(r=>'<tr><th scope="row">'+r.name+'<small>'+billId(r.ref)+'</small></th><td>'+rm(r.donor)+'</td><td>'+rm(r.promised)+'</td><td>'+rm(r.paid)+'</td><td>'+rm(r.opening-r.donor-r.paid)+'</td><td>'+(r.retired?L('Replaced','Diganti'):!r.promised?L('Direct','Terus'):r.paid?L('Released','Dibayar'):L('Held','Disimpan'))+'</td></tr>').join('')
+  const rows=accounts.map(r=>'<tr><th scope="row">'+r.name+'<small>'+billId(r.ref)+'</small></th><td>'+rm(r.donor)+'</td><td>'+rm(r.promised)+'</td><td>'+rm(r.paid)+'</td><td>'+rm(r.opening-r.donor-r.paid)+'</td><td>'+(r.expired?L('Returned','Dipulangkan'):r.retired?L('Replaced','Diganti'):!r.promised?L('Direct','Terus'):r.paid?L('Released','Dibayar'):L('Held','Disimpan'))+'</td></tr>').join('')
   return '<div class="split"><article class="box"><div class="row"><h3>'+L('Sponsor reserve','Dana penaja')+'</h3><span class="tag">'+L('Simulation','Simulasi')+'</span></div>'+
     '<div class="stats">'+stat(L('Reserved in total','Jumlah diperuntukkan'),rm(t.promised))+stat(L('Released to bills','Dibayar untuk bil'),rm(t.paid))+'</div>'+
-    kv(L('Still held','Masih disimpan'),rm(t.held))+kv(L('Returned on replacement','Dipulangkan apabila diganti'),rm(t.returned))+
-    '<div class="note">'+L('When you replace a case, any unused reserve returns to its sponsor. The new example gets its own bill ID.','Apabila kes diganti, dana yang belum digunakan dipulangkan kepada penaja. Contoh baharu menerima ID bil tersendiri.')+'</div></article>'+
+    kv(L('Still held','Masih disimpan'),rm(t.held))+kv(roundSession?L('Returned at expiry','Dipulangkan ketika luput'):L('Returned on replacement','Dipulangkan apabila diganti'),rm(t.returned))+
+    '<div class="note">'+(roundSession?L('Ending the round returns unclaimed bonuses. Previews and link opens cannot release money.','Apabila pusingan tamat, bonus tidak dituntut dipulangkan. Pratonton dan pautan tidak melepaskan wang.'):L('When you replace a case, any unused reserve returns to its sponsor. The new example gets its own bill ID.','Apabila kes diganti, dana yang belum digunakan dipulangkan kepada penaja. Contoh baharu menerima ID bil tersendiri.'))+'</div></article>'+
     '<article class="box"><h3>'+L('Where the gift goes','Agihan derma')+'</h3>'+kv(L('Simulated gifts','Derma simulasi'),rm(t.donor))+kv(L('Sponsor bonuses','Bonus tajaan'),rm(t.paid))+'<hr>'+kv(L('Allocated to clinic bills','Untuk bil klinik'),rm(t.paid+t.donor))+
     '<p class="caption">'+L('A rescue would verify each invoice, settle it with the clinic and share redacted proof. This demo records allocations only.','Penyelamat akan mengesahkan invois, membayar klinik dan berkongsi bukti yang disunting. Demo ini hanya merekodkan agihan.')+'</p>'+btn('export',L('Download demo report (CSV)','Muat turun laporan demo (CSV)'),'cta primary')+'</article></div>'+
     '<article class="box section"><h3>'+L('Bill reconciliation','Penyelarasan bil')+'</h3><div tabindex="0" class="reportScroll"><table class="accounts"><thead><tr>'+[L('Bill','Bil'),L('Gifts','Derma'),L('Reserved','Peruntukan'),L('Released','Dibayar'),L('Outstanding','Baki'),L('Status','Status')].map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div><p class="caption">'+L('Each ID is a separate example. Replaced rows are archived. No real payments or personal details.','Setiap ID ialah contoh berasingan. Baris yang diganti diarkibkan. Tiada bayaran sebenar atau butiran peribadi.')+'</p></article>'
@@ -64,7 +64,7 @@ function exportLedger(){
   const data=[['simulation_only','bill_id','case','status','invoice_RM','opening_due_RM','gift_RM','reserved_RM','released_RM','held_RM','returned_RM','remaining_due_RM']]
   for(const r of accounts){
     const t=Impact.ledger([r])
-    data.push(['DEMO',billId(r.ref),r.name,r.retired?'replaced':'current',r.invoice,r.opening,t.donor,t.promised,t.paid,t.held,t.returned,r.opening-t.donor-t.paid])
+    data.push(['DEMO',billId(r.ref),r.name,r.expired?'returned':r.retired?'replaced':roundSession?.closed?'closed':'current',r.invoice,r.opening,t.donor,t.promised,t.paid,t.held,t.returned,r.opening-t.donor-t.paid])
   }
   const url=URL.createObjectURL(new Blob([data.map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}))
   const link=document.createElement('a')

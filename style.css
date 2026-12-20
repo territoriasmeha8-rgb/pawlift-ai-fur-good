@@ -220,3 +220,34 @@ dialog .section{margin-top:14px}
 .fieldTrack div{height:100%;border-radius:7px;background:var(--purple)}
 .fieldTrack .observed{background:var(--green)}
 @media(max-width:440px){.fieldWell{padding:14px}.fieldLine{font-size:14px}.fieldLine b{font-size:15px}}
+.spInputs,.spPeople{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 12px}
+.spInputs label{font-weight:bold;font-size:14px}
+.spInputs select{padding:12px;font-weight:bold}
+.spGrid .spGift{margin-top:6px}
+.spPerson{padding:14px 10px;border-radius:15px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:9px;text-align:left}
+.spPerson[aria-pressed=true]{background:#f7f3ff;border-color:#a991df}
+.spBio{flex:1}
+.spBio small{display:block;color:var(--soft);font-weight:400;font-size:13px;margin-top:5px}
+.spMark{border:1px solid #b6a6cc;display:inline-grid;place-content:center;color:transparent;flex:none;width:23px;height:23px;border-radius:50%}
+.spPerson[aria-pressed=true] .spMark{background:var(--purple);border-color:var(--purple);color:white}
+.spResult .over{margin:0}
+.spResult h2{font-size:clamp(32px,4vw,48px);margin:12px 0}
+.spRail{border-radius:10px;background:var(--lilac);height:10px;overflow:hidden;margin:0 0 8px}
+.spRail span{display:block;height:100%;background:var(--purple);border-radius:10px}
+.spAward{margin-top:10px;font-weight:bold;border-bottom:1px solid var(--line);padding-bottom:9px}
+.spAward strong{color:var(--green)}
+.spMoney{background:var(--mint);color:#145844;margin:14px 0 8px;padding:14px;border-radius:14px}
+.spMoney .line{margin:0;font-size:15px}
+.spMoney .line:last-child{margin-top:7px;font-weight:bold}
+.spResult a{text-decoration:none;font-weight:bold}
+.spShare{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;padding:13px 0}
+.spShare input{max-width:100%}
+.spExplain summary{cursor:pointer;font-weight:bold}
+.spBanner{background:var(--mint);padding:16px 22px;display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:20px;border-radius:18px;flex-wrap:wrap}
+.spBanner .tiny{color:var(--green);font-size:14px}
+.spBanner strong{display:block;margin:4px 0}
+.spBanner .outline{border-color:#74a998;font-size:14px;color:#18553d}
+@media(max-width:995px){.top nav{gap:1px}.top nav button{padding-inline:9px}.spPeople{grid-template-columns:1fr}}
+@media(max-width:840px){.spPeople{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav button{padding-inline:8px}}
+@media(max-width:570px){.spPeople{grid-template-columns:1fr;gap:7px}.spPerson{padding:8px 12px}.spInputs{grid-template-columns:1fr 1fr;gap:7px}.spInputs select{font-size:14px;padding:10px 4px}.spInputs label{display:block;min-height:40px;font-size:13px}.top nav button{padding-inline:5px!important;font-size:12px}.spMoney .line{font-size:14px}.spResult .over{font-size:10px}.spGrid{gap:14px}.spBanner{padding:14px}}
+@media(max-width:399px){.top nav button{font-size:11px;padding-inline:3px!important}.spInputs{grid-template-columns:1fr}.spInputs label{min-height:0}}

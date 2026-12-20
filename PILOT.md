@@ -4,6 +4,8 @@
 
 A deterministic local planner, three allocation policies, a receipt, editable cases, local caps, one-time bonus state, a sponsor-risk preview and a scenario calculator. Everything resets on reload. A presenter view is isolated from the donor session. Neither has authority over money.
 
+[The sponsor round](SPONSOR.md) lets a business test a fixed cap, compare possible payouts and close an isolated round. A demo URL reconstructs an example only. A pilot would need a server-issued round reference, verified sponsor identity and cleared funds, clinic-approved offer terms, a deadline based on server time, and an audit trail shared across visitors. A link must never confer settlement authority. A sponsor should see a shortfall scenario and explicitly approve every offer before it becomes visible.
+
 The separate SQLite example in `settlement.py` tests atomic multi-bill changes. It expects a trusted, stored quote, prior payment-provider verification, an immutable sponsor reserve per bill and amounts in RM5 units. It rejects stale revisions, duplicate bill rows, invoice overflow, payment mismatches, expired bonuses and replayed event or charge IDs. Its disbursement rows are simulated allocations, never bank transfers. It is not connected to the static page. Run the tests on disposable data only.
 
 ## What a sponsor can inspect

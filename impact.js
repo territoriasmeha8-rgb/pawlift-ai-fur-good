@@ -24,7 +24,7 @@ const Impact=(()=>{
       total.promised+=r.promised
       total.paid+=r.paid
       total.donor+=r.donor
-      total[r.retired?'returned':'held']+=r.promised-r.paid
+      total[r.retired||r.expired?'returned':'held']+=r.promised-r.paid
     }
     return total
   }

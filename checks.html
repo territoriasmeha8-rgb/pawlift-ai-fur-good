@@ -11,12 +11,12 @@ button:disabled{opacity:.6}iframe{display:block;border:none;height:844px}#viewpo
 <body>
 <a href="./">← PawLift</a>
 <h1>Browser checks</h1>
-<p>Test both languages, the RM5 limit, the Goteo check, the replay, gift review, sponsor balances and monthly costs at seven screen widths. Every test starts a separate simulation. Your existing demo stays untouched. These checks run in your browser and send no results to a server.</p>
+<p>Test both languages, the RM5 limit, sponsor rounds, the Goteo check, the replay, gift review, sponsor balances and monthly costs at seven screen widths. Every test starts a separate simulation. Your existing demo stays untouched. These checks run in your browser and send no results to a server.</p>
 <button id="run">Run checks</button>
 <p aria-live="polite" id="status">Ready</p><ol id="results"></ol><div id="viewport"></div>
 <script>
 const find=s=>document.getElementById(s)
-async function check(width){
+async function check(width,round=false){
   const frame=document.createElement('iframe')
   frame.width=width
   frame.title='PawLift test at '+width+' CSS pixels'
@@ -24,7 +24,7 @@ async function check(width){
     frame.onload=resolve
     frame.onerror=()=>reject(Error('Could not load the app'))
   })
-  frame.src='./index.html'
+  frame.src='./index.html'+(round?'#match1-50-30-15-en':'')
   find('viewport').replaceChildren(frame)
   await loaded
   const doc=frame.contentDocument
@@ -50,7 +50,24 @@ async function check(width){
   }
   await doc.fonts.ready
   check(frame.contentWindow.innerWidth===width,'Unexpected viewport')
+  if(round){
+    see('.spBanner','RM50 reserved');see('#quote','RM80');layout('Linked round')
+    check(!get('[data-a="desk"]'),'Linked offers must stay fixed')
+    click('set10');click('review');click('confirm');click('history')
+    see('.spBanner','RM30 held');click('closeRound');layout('Expiry preview')
+    click('close');see('.spBanner','RM30 held');click('closeRound');click('settleRound')
+    see('.spBanner','RM20 released');see('.spBanner','RM30 returned');layout('Closed round')
+    check(!get('[data-a="review"]')&&!get('[data-a="closeRound"]'),'Closed round still active')
+    click('lang');layout('BM report');click('reset');click('restart');see('#quote','RM80')
+    return
+  }
   see('#quote','RM85')
+  click('sponsor');see('#spResult','RM7.23');layout('Sponsor')
+  click('assume0');see('#spResult','RM30.73');layout('No gift')
+  click('spAll');see('#spResult','No matching offer');click('spAll')
+  input('#spCap',85);see('#spResult','RM85 of RM85')
+  click('lang');click('assume30');see('#spResult','RM55');layout('BM sponsor')
+  click('lang');click('give');see('#quote','RM85')
   layout('Give')
   click('limit');see('#quote','RM80');see('#quote','RM22.49');layout('Limited')
   click('why');see('dialog','RM42.77');layout('Comparison');click('close')
@@ -104,6 +121,7 @@ find('run').onclick=async()=>{
     const line=document.createElement('li')
     try{
       await check(w)
+      await check(w,true)
       line.className='ok'
       line.textContent=w+' px · Passed'
       passed++

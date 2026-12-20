@@ -4,6 +4,16 @@ A donation planner for rescue clinics. Pick a budget, choose the pets and compar
 
 [Live app](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/) · [Try the RM5 limit](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#limit) · [Replay one decision](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#replay) · [Evidence](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#evidence) · [Kaggle notebook](https://www.kaggle.com/code/aleksamirkhanyan/pawlift-forecasting-and-routing-rescue-pledges) · [Browser checks](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/checks.html)
 
+## Try a sponsor round
+
+[Plan a round](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#sponsor) · [Open the example donor link](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#match1-50-30-15-en) · [Method, test cases and limits](SPONSOR.md)
+
+1. A business has RM50. Set the planned gift to **None**. Kopi and Milo get offers totaling RM40. Change the gift to **RM30**. Oyen, Luna and Milo get offers totaling RM50. Without that gift the second set would release an estimated RM7.23.
+2. Choose **Open donor demo**. Try a smaller **RM10** gift. Review the breakdown and simulate. Oyen’s RM20 sponsor bonus is released once.
+3. Choose **See sponsor report → End round → End and reconcile**. With no further gifts, RM30 returns to the sponsor. Export the CSV and check that RM20 released plus RM30 returned equals the RM50 reserved.
+
+The link carries the proposed setup only. Every visit starts a separate simulation. No live offer, money, personal details or shared ledger exists.
+
 ## Does the forecast travel?
 
 [Compare forecasts with real records](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#external) · [Notebook](FieldCheck.ipynb) · [Method and data](FIELD.md)
@@ -51,6 +61,7 @@ node engine.test.cjs
 node event.test.cjs
 node impact.test.cjs
 node interface.test.cjs
+node round.test.cjs
 python test_settlement.py
 ```
 
@@ -62,7 +73,7 @@ The build embeds the exported model and metrics. Regenerate both together. Minor
 
 Publish the static file `index.html` on a free static host. For this GitHub Pages release use the main branch and its root. Keep checks.html alongside index.html to run the optional browser suite. Serve over HTTPS, keep the link stable through judging and test it in a signed-out tab. Do not enable payments on a client-only page. This is a project demonstration.
 
-The page is about 0.65 MB uncompressed, or 0.65 GB for 1,000 first loads. The first release was 3.66 MB. Encoding the original portraits as WebP and sharing the same embedded fonts between views reduced the payload by about 83%. The original PNG is kept for provenance and is never fetched by the app. Browser inference uses no paid service. [Cloudflare Pages static asset pricing](https://developers.cloudflare.com/pages/functions/pricing/) and [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) support a zero-hosting-cost demo within applicable terms. The fee illustration uses [Stripe Malaysia domestic card pricing](https://stripe.com/en-my/payments/pricing). These are planning assumptions. The [pilot notes](PILOT.md) describe authorizations and costs excluded from the static demo.
+The page is about 0.67 MB uncompressed, or 0.67 GB for 1,000 first loads. The first release was 3.66 MB. Encoding the original portraits as WebP and sharing the same embedded fonts between views reduced the payload by about 82%. The original PNG is kept for provenance and is never fetched by the app. Browser inference uses no paid service. [Cloudflare Pages static asset pricing](https://developers.cloudflare.com/pages/functions/pricing/) and [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) support a zero-hosting-cost demo within applicable terms. The fee illustration uses [Stripe Malaysia domestic card pricing](https://stripe.com/en-my/payments/pricing). These are planning assumptions. The [pilot notes](PILOT.md) describe authorizations and costs excluded from the static demo.
 
 ## Sources and credits
 
