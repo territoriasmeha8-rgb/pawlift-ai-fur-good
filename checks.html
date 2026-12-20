@@ -11,7 +11,7 @@ button:disabled{opacity:.6}iframe{display:block;border:none;height:844px}#viewpo
 <body>
 <a href="./">← PawLift</a>
 <h1>Browser checks</h1>
-<p>Test both languages, the replay, gift review, sponsor balances and monthly costs at seven screen widths. Every test starts a separate simulation. Your existing demo stays untouched. These checks run in your browser and send no results to a server.</p>
+<p>Test both languages, the RM5 limit, the replay, gift review, sponsor balances and monthly costs at seven screen widths. Every test starts a separate simulation. Your existing demo stays untouched. These checks run in your browser and send no results to a server.</p>
 <button id="run">Run checks</button>
 <p aria-live="polite" id="status">Ready</p><ol id="results"></ol><div id="viewport"></div>
 <script>
@@ -42,7 +42,7 @@ async function check(width){
     field.dispatchEvent(new frame.contentWindow.Event(kind,{bubbles:true}))
   }
   function layout(view){
-    const nodes=doc.querySelectorAll('html,dialog[open],#budget,.card,.box,nav,.whatif,.presets,.actions,.formgrid,.intro,.alloc,.summary .seg')
+    const nodes=doc.querySelectorAll('html,dialog[open],#budget,.card,.box,nav,.log,.whatif,.presets,.actions,.formgrid,.intro,.alloc,.summary .seg')
     for(const el of nodes){
       if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)
         throw Error(view+' overflow in '+(el.className||el.tagName)+' ('+el.scrollWidth+' / '+el.clientWidth+')')
@@ -52,17 +52,29 @@ async function check(width){
   check(frame.contentWindow.innerWidth===width,'Unexpected viewport')
   see('#quote','RM85')
   layout('Give')
+  click('limit');see('#quote','RM80');see('#quote','RM22.49');layout('Limited')
+  click('why');see('dialog','RM42.77');layout('Comparison');click('close')
+  click('future');see('#outcome','RM5 limit saves RM30 more');layout('Limited replay')
+  click('none');see('#outcome','Most now saves RM5 more')
+  click('limit');click('review');see('dialog','RM5 less now');click('confirm');layout('Limited receipt')
+  check(doc.querySelectorAll('dialog .section > .log').length===3,'Receipt must show three separate bills')
+  see('dialog','RM5 limit');click('history');see('main','RM35');see('main','RM50')
+  click('reset');click('restart');click('limit');click('set50');see('#quote','Same split')
+  click('set30');click('lang');see('#quote','Kurang RM5');layout('BM limit')
+  click('why');layout('BM comparison');click('close');click('lang');click('now')
   click('future');layout('Replay');see('#outcome','Protect saves RM30 more')
   click('none');see('#outcome','Most now saves RM5 more')
   input('[data-later="1"]',4,'change');see('#outcome','RM35 without you')
   click('full');see('#outcome','two routes tie')
-  click('protect');click('review');layout('Review');click('confirm');see('dialog','RM80')
+  click('protect');click('review');layout('Review');click('confirm');layout('Receipt');see('dialog','RM80')
   click('history');layout('Receipts');see('main','RM35');see('main','RM50')
   click('desk');layout('Desk');click('edit1');input('[name=recent]',17);see('#err','cannot exceed')
   input('[name=recent]',2);input('[name=hours]',2);get('#editor').requestSubmit()
   see('#main','One gift')
   click('history');see('main','PL-05');see('main','Replaced')
   click('results');layout('Evidence');see('#math','RM605.00')
+  click('stress2');see('#stressOutcome','+0.091');see('#stressOutcome','−0.194')
+  click('stress3');see('#stressOutcome','−0.034');layout('Displacement')
   input('[name=bills]',100);see('#math','exceed')
   input('[name=bills]',1000);input('[name=donors]',0);see('#math','RM-100.00')
   click('lang');layout('BM evidence');see('main','Adakah ramalan membantu')

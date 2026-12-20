@@ -193,3 +193,16 @@ dialog .section{margin-top:14px}
 @media(max-width:570px){dialog{padding:18px}dialog h2{font-size:23px}.whatif select{padding:7px 0;font-size:13px}.whatif .pic.sm{display:none}.whatif th,.whatif td{font-size:12px}.whatif small{font-size:10px}.legend{gap:7px}.barrow{grid-template-columns:74px 1fr 58px}.actions .cta{font-size:14px;padding:12px 4px}.variants button{font-size:12px}.replayResult{padding:13px}.box .line{font-size:14px}#math .thesis{font-size:20px}.header nav{gap:0}.formgrid label{overflow-wrap:anywhere}.top nav button{padding-inline:5px!important}.row .flex{flex-wrap:wrap}}
 @media(max-width:375px){.summary{padding:15px}.presets{gap:3px}.presets button{font-size:12px}.amt{font-size:12px}.amt input{width:32px}.formgrid{gap:8px}.seg button{font-size:12px}.top nav button{font-size:11px}.whatif td,.whatif th{font-size:11px;padding-inline:1px}.replayResult h3{font-size:20px}.stat{padding:10px}.legend{font-size:11px}.replayResult{padding:11px}.intro h1{font-size:31px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+.seg button{font-size:13px;padding:11px 2px;min-width:0;line-height:1.22}
+.seg button.on{background:#fff0c9;color:#34244e}
+.capNote{margin:12px 0 5px;border-radius:12px;display:flex;gap:9px;text-align:left;font-size:14px;line-height:1.38;padding:13px;color:#362455;background:#f0ebff}
+.capNote svg{height:20px;width:20px;flex:none}
+.summary .capNote{background:#514075;color:white}
+.summary .capNote b,.summary .capNote svg{color:#ffda88}
+.studyCells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.studyCells .stat strong{font-size:clamp(19px,3.4vw,32px);white-space:nowrap}
+#decision .over{margin-bottom:10px}
+#decision h3{font-size:clamp(23px,3vw,32px)}
+.stress{max-width:470px}
+@media(max-width:440px){.seg button{font-size:12px}.studyCells .stat{padding:12px 6px}.studyCells{gap:5px}.studyCells .stat strong{font-size:17px}.capNote{font-size:13px}}

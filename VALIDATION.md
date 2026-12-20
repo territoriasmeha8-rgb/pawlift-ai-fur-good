@@ -48,3 +48,28 @@ The experiment holds other donors’ behavior fixed, omits crowd-out and assumes
 ## Implementation checks
 
 Run `node impact.test.cjs` to enumerate the four initial target ranges across 16 inclusion masks, 10 budgets and both policies. Each of 38,400 policy outcomes is reconciled against independently summed threshold payouts. The test also checks impossible inputs and reserve accounting. [Run the browser checks](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/checks.html) to exercise the actual local interface in both languages.
+
+## Donor control and changes in later support
+
+**What if today's gift changes the next donor's decision?** [Run the additional decision study](DecisionStudy.ipynb) or open [the RM5 limit](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#limit). This third evaluation uses its own random seeds. All results are synthetic.
+
+The donor can keep Most now or choose a constrained alternative. The latter considers only allocations that lose at most one RM5 unit of immediate sponsor funds relative to the maximum. It switches only if forecast incremental sponsorship by expiry rises by at least RM5. The donor sees the split before confirmation. Future losses can exceed RM5 because the cap covers immediate funds only.
+
+The comparison uses the original forest and the same bill, target and capacity rules. Direct enumeration in Python checks the more efficient JavaScript implementation. An exploratory panel compared forecasts on 30,000 new original-process boards and 20,000 alternate-process boards. The 5,906-byte challenger improved expiry prediction slightly in ordinary conditions but did worse when activity reversed. We kept the forest and fixed the two RM5 thresholds before the next panel.
+
+### Fresh panel · 30,000 four-case boards
+
+With later offers held fixed, the constrained policy changed 539 decisions. Compared with Most now its sponsor payouts by expiry were higher on 192 boards, equal on 29,647 and lower on 161. It gave up RM0.09 immediately on average and never more than RM5. Unconstrained Protect gave up RM3.50 immediately on average and as much as RM130. The policies serve different donor preferences.
+
+| Chance a supported case loses all later offers | RM5 limit vs Most now, RM | 95% interval | Protect vs Most now, RM |
+|---|---:|---:|---:|
+| 0% | +0.232 | +0.185 to +0.279 | +1.135 |
+| 25% | +0.157 | +0.112 to +0.202 | +0.443 |
+| 50% | +0.091 | +0.048 to +0.133 | −0.194 |
+| 100% | −0.034 | −0.070 to +0.003 | −1.403 |
+
+Values are average differences in sponsor money by expiry per simulated gift across every board. A common draw for each bill determines whether support for it deters all subsequent gifts. Unselected bills keep their later offers. Rows reuse the same boards. Pointwise intervals use paired board differences and 1.96 standard errors. They quantify Monte Carlo variation, conditional on assumptions. These rates are hypothetical and no real donor response was observed. Full displacement removes evidence of a gain. Most now stays the default.
+
+### Reproduction
+
+Run all cells of the decision study, then run `node verify.cjs` in its output folder. Compare the generated `guard.js`, `guard-forest.json` and `guard-engine.js` with the repository's `guard.js`, `model.json` and `engine.js`. Tests cover 2,000 new boards and additional disabled cases and capacity limits. The browser also recalculates the selected quote at confirmation. Simulation is not authorization for payment.

@@ -1,7 +1,8 @@
 /* Interactive replay. Both routes face the exact same assumptions about later support. */
 const billId=n=>'PL-'+String(n+1).padStart(2,'0')
 const activePledge=c=>c.enabled&&c.bonus>0
-const shortName=m=>m==='now'?L('Most now','Maksimum kini'):L('Protect','Lindungi')
+const alternate=()=>mode==='limit'?'limit':'protect'
+const shortName=m=>m==='limit'?L('RM5 limit','Had RM5'):m==='now'?L('Most now','Maksimum kini'):L('Protect','Lindungi')
 function replayButton(compact=false){
   return board.some(activePledge)?btn('future',icon('clock')+L('What if others give later?','Jika orang lain menderma nanti?')+icon('arrow'),compact?'openReplay compact':'openReplay'):''
 }
@@ -14,7 +15,7 @@ function compareLead(a,b){
 let scenario=[]
 function future(choice='likely'){
   if(!valid()||!makeQuote().spent||!board.some(activePledge))return
-  const a=makeQuote('now'),b=makeQuote('protect')
+  const a=makeQuote('now'),b=makeQuote(alternate())
   scenario=board.map(c=>activePledge(c)&&(choice==='full'||(choice==='likely'&&risk(c)<.5))?c.target:0)
   const cases=board.map((c,i)=>{
     if(!activePledge(c))return ''
@@ -27,26 +28,26 @@ function future(choice='likely'){
     '<div class="variants">'+sets.map(([k,s])=>btn(k,s,'','aria-pressed="'+(choice===k)+'"')).join('')+'</div>'+
     '<p class="caption">'+L('“Likely targets” fills pledges with under 50% predicted expiry risk. It’s one possible future.','“Sasaran mungkin” memenuhi sasaran berisiko luput di bawah 50%. Ini satu kemungkinan sahaja.')+'</p>'+
     '<div id="outcome" aria-live="polite">'+outcome(a,b)+'</div>'+
-    '<table class="whatif"><thead><tr><th>'+L('Pledge','Tajaan')+'</th><th>'+shortName('now')+'</th><th>'+shortName('protect')+'</th><th>'+L('Others','Lain')+'</th></tr></thead><tbody>'+cases+'</tbody></table>'+
+    '<table class="whatif"><thead><tr><th>'+L('Pledge','Tajaan')+'</th><th>'+shortName('now')+'</th><th>'+shortName(alternate())+'</th><th>'+L('Others','Lain')+'</th></tr></thead><tbody>'+cases+'</tbody></table>'+
     '<p class="caption">'+L('The middle columns show your two possible splits, capped at the target. Only selected pledges appear.','Lajur tengah menunjukkan dua agihan anda sehingga sasaran. Hanya tajaan terpilih dipaparkan.')+'</p>'+
-    '<div class="actions">'+['now','protect'].map(k=>btn(k,shortName(k),k===mode?'cta primary':'cta')).join('')+'</div>'+
+    '<div class="actions">'+['now',alternate()].map(k=>btn(k,shortName(k),k===mode?'cta primary':'cta')).join('')+'</div>'+
     '<p class="caption end">'+L('Choose a split to return. This replay never changes balances.','Pilih agihan untuk kembali. Simulasi ini tidak mengubah baki.')+'</p>')
 }
 function changeFuture(el){
   const i=Number(el.dataset.later)
   scenario[i]=Number(el.value)
   document.querySelectorAll('.variants button').forEach(b=>b.setAttribute('aria-pressed','false'))
-  $('#outcome').innerHTML=outcome(makeQuote('now'),makeQuote('protect'))
+  $('#outcome').innerHTML=outcome(makeQuote('now'),makeQuote(alternate()))
 }
 function outcome(a,b){
   const {base,now,protect}=Impact.replay(board,a,b,scenario)
   const delta=protect-now
-  const verdict=delta?shortName(delta>0?'protect':'now')+L(' saves ',' menyelamatkan ')+rm(Math.abs(delta))+L(' more.',' lagi.'):L('The two routes tie.','Kedua-dua agihan seri.')
+  const verdict=delta?shortName(delta>0?alternate():'now')+L(' saves ',' menyelamatkan ')+rm(Math.abs(delta))+L(' more.',' lagi.'):L('The two routes tie.','Kedua-dua agihan seri.')
   const scale=Math.max(1,...[now,protect].map(n=>n+base))
   function bar(k,n){
     return '<div class="barrow"><span>'+shortName(k)+'</span><div class="stack"><i style="width:'+base*100/scale+'%"></i><i style="width:'+n*100/scale+'%"></i></div><b>+'+rm(n)+'</b></div>'
   }
-  return '<div class="replayResult"><h3>'+verdict+'</h3><div class="legend"><span>'+rm(base)+L(' without you',' tanpa anda')+'</span><span>'+L('Extra because of you','Tambahan kerana anda')+'</span></div>'+bar('now',now)+bar('protect',protect)+'</div>'
+  return '<div class="replayResult"><h3>'+verdict+'</h3><div class="legend"><span>'+rm(base)+L(' without you',' tanpa anda')+'</span><span>'+L('Extra because of you','Tambahan kerana anda')+'</span></div>'+bar('now',now)+bar(alternate(),protect)+'</div>'
 }
 function sponsorPanel(){
   const t=Impact.ledger(accounts)
@@ -83,8 +84,43 @@ function ablation(){
     '<p class="sub">'+L('10,000 new boards. The same allocator, budgets and future gifts for each method. Here, each channel can receive at most one gift per hour and all four share an attention shock.','10,000 set kes baharu. Kaedah agihan, bajet dan derma masa depan sama untuk setiap strategi. Setiap saluran boleh menerima satu derma sejam dan keempat-empatnya berkongsi perubahan perhatian.')+'</p>'+
     '<div class="split section"><div><h3>'+L('When the immediate bonuses tie','Apabila bonus segera seri')+'</h3><div class="stats">'+stat(L('No forecast','Tanpa ramalan'),rm(f(s.steady.extraRM.immediateOnly)))+stat(L('Forecast breaks ties','Ramalan menentukan seri'),rm(f(s.steady.extraRM.mostNow)))+'</div>'+
     '<p class="prose">'+L('Most now used the forest to break ties. It preserved an extra RM'+f(t.mean)+' per board on average by expiry (paired 95% interval RM'+f(t.low)+'–'+f(t.high)+') without giving up any immediate sponsor money. Outcomes tied on 9,384 boards.','Maksimum kini menggunakan model untuk menentukan seri. Purata tambahan RM'+f(t.mean)+' bagi setiap set apabila tamat tempoh (selang 95% RM'+f(t.low)+'–'+f(t.high)+') tanpa mengurangkan bonus segera. Hasil seri pada 9,384 set.')+'</p></div>'+
-    '<div><h3>'+L('Additional sponsor RM by expiry','Tambahan tajaan RM apabila luput')+'</h3><div class="reportScroll" tabindex="0"><table class="ablation"><tr><th>'+L('Traffic','Trafik')+'</th><th>'+L('Deadline','Masa')+'</th><th>'+L('Pace','Kadar')+'</th><th>'+shortName('now')+'</th><th>'+shortName('protect')+'</th></tr>'+rows+'</table></div>'+
+    '<div><h3>'+L('Additional sponsor RM by expiry','Tambahan tajaan RM apabila luput')+'</h3><div class="reportScroll" tabindex="0"><table class="ablation"><tr><th>'+L('Traffic','Trafik')+'</th><th>'+L('Deadline','Masa')+'</th><th>'+L('Pace','Kadar')+'</th><th>'+shortName('now')+'</th><th>'+shortName(alternate())+'</th></tr>'+rows+'</table></div>'+
     '<p class="caption">'+L('Deadline ignores past activity. Pace uses a simple arrival-rate model with the simulation’s gift sizes. Both use the same objective as Protect.','Masa mengabaikan aktiviti lalu. Kadar menggunakan model kadar ketibaan dengan saiz derma simulasi. Kedua-duanya menggunakan objektif Lindungi.')+'</p></div></div>'+
     '<div class="note">'+L('Pace was competitive under normal traffic. When busy channels went quiet and quiet ones became busy, Protect lost RM0.62 per board against Most now. If recent activity is misleading, favor the immediate bonus. These are synthetic results.','Kadar bersaing dalam trafik biasa. Apabila saluran aktif menjadi sunyi dan sebaliknya, Lindungi kehilangan RM0.62 berbanding Maksimum kini bagi setiap set. Jika aktiviti terkini mengelirukan, utamakan bonus segera. Ini hasil simulasi.')+'</div><p class="section caption"><a href="https://github.com/territoriasmeha8-rgb/pawlift-ai-fur-good/blob/main/VALIDATION.md" target="_blank" rel="noopener noreferrer">'+L('Methods and uncertainty','Kaedah dan ketidakpastian')+'</a></p></article>'
+}
+const stressData=[
+  [0,'+0.232','0.185','0.279','+1.135'],[25,'+0.157','0.112','0.202','+0.443'],
+  [50,'+0.091','0.048','0.133','−0.194'],[100,'−0.034','−0.070','0.003','−1.403']
+]
+function stressDisplay(index){
+  const [rate,value,low,high,other]=stressData[index]
+  return '<div class="studyCells">'+stat(shortName('limit'),value+' RM')+stat(shortName('protect'),other+' RM')+'</div>'+
+    '<p class="caption">'+L('95% interval for the RM5 limit','Selang 95% untuk had RM5')+' · '+low+' '+L('to','hingga')+' '+high+' RM</p>'+
+    '<div class="note">'+L([
+      'With later gifts unchanged, the RM5 limit changed 539 of 30,000 splits. It won 192 times, tied 29,647 times and lost 161 times on sponsor money at expiry.',
+      'When one in four supported cases loses later offers, both alternatives still beat Most now on average.',
+      'At 50%, Protect falls behind. The limited option still has a small average advantage.',
+      'At full displacement, neither option shows a reliable gain. Favor Most now.'
+    ][index],[
+      'Jika derma lain kekal, had RM5 mengubah 539 daripada 30,000 agihan. Dana tajaan ketika luput lebih tinggi 192 kali, sama 29,647 kali dan lebih rendah 161 kali.',
+      'Jika satu dalam empat kes kehilangan derma kemudian, kedua-dua pilihan masih mengatasi Maksimum kini secara purata.',
+      'Pada 50%, Lindungi ketinggalan. Had RM5 masih memberi sedikit kelebihan secara purata.',
+      'Jika semua derma kemudian hilang, tiada kelebihan yang jelas. Pilih Maksimum kini.'
+    ][index])+'</div>'
+}
+function stressResult(index){
+  if(!Number.isInteger(index)||!stressData[index])return
+  document.querySelectorAll('.stress button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+  $('#stressOutcome').innerHTML=stressDisplay(index)
+}
+function decisionStudy(){
+  return '<article class="box section" id="decision"><div class="over">'+L('Donor choice  /  30,000 new simulations','Pilihan penderma  /  30,000 simulasi baharu')+'</div>'+
+    '<h3>'+L('What if giving today puts off other donors?','Bagaimana jika derma hari ini menghalang penderma lain?')+'</h3>'+
+    '<p class="prose">'+L('The RM5 limit gives up at most RM5 of the immediate bonus, and only for a forecast gain of at least RM5 by expiry. Protect has no such limit. The limit applies only to the immediate bonus.','Had RM5 melepaskan sehingga RM5 bonus segera hanya jika ramalan tambahan sekurang-kurangnya RM5 sebelum luput. Lindungi tiada had ini. Had ini untuk bonus segera sahaja.')+'</p>'+
+    '<p class="sub">'+L('Choose the chance that a supported case loses all later offers.','Pilih kebarangkalian kes yang dibantu kehilangan semua tawaran kemudian.')+'</p>'+
+    '<div class="variants stress">'+stressData.map(([p],i)=>btn('stress'+i,p+'%','','aria-pressed="'+(i===0)+'"')).join('')+'</div>'+
+    '<p class="caption">'+L('Average change in sponsor funds by expiry per gift, compared with Most now','Purata perubahan dana penaja bagi setiap derma ketika luput berbanding Maksimum kini')+'</p>'+
+    '<div id="stressOutcome" aria-live="polite">'+stressDisplay(0)+'</div>'+
+    '<p class="caption section">'+L('Fixed simulations. These rates are assumptions.','Simulasi tetap. Kadar ini ialah andaian.')+' · <a href="https://github.com/territoriasmeha8-rgb/pawlift-ai-fur-good/blob/main/DecisionStudy.ipynb" target="_blank" rel="noopener noreferrer">'+L('Reproduce the test','Ulang kajian')+'</a></p></article>'
 }
 startApp()
