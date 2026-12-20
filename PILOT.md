@@ -2,7 +2,7 @@
 
 ## What is working
 
-A deterministic local planner, two allocation policies, a receipt, editable cases, local caps, one-time bonus state, a sponsor-risk preview and a scenario calculator. Everything resets on reload. A presenter view is isolated from the donor session. Neither has authority over money.
+A deterministic local planner, three allocation policies, a receipt, editable cases, local caps, one-time bonus state, a sponsor-risk preview and a scenario calculator. Everything resets on reload. A presenter view is isolated from the donor session. Neither has authority over money.
 
 The separate SQLite example in `settlement.py` tests atomic multi-bill changes. It expects a trusted, stored quote, prior payment-provider verification, an immutable sponsor reserve per bill and amounts in RM5 units. It rejects stale revisions, duplicate bill rows, invoice overflow, payment mismatches, expired bonuses and replayed event or charge IDs. Its disbursement rows are simulated allocations, never bank transfers. It is not connected to the static page. Run the tests on disposable data only.
 
@@ -24,7 +24,7 @@ Before any pilot, review applicable fundraising, privacy, safeguarding, payment-
 
 ## Measure real impact
 
-Run a shadow forecast first on permission-cleared, timestamped data. Record past-only snapshots and censored cases. Split by rescue and time. Check calibration, missingness and distribution shifts. Disable the forecasted route if the inputs fall outside the supported range or calibration degrades.
+The [Goteo check](FIELD.md) covers only the arrival of gifts over one day. Run a shadow forecast first on permission-cleared, timestamped data. Record past-only snapshots and censored cases. Split by rescue and time. Check calibration, missingness and distribution shifts. Disable the forecasted route if the inputs fall outside the supported range or calibration degrades.
 
 Randomize independent sponsor pools or matched rescue-weeks with separate reserves. Compare Most now with Protect pledges and retain a direct-giving comparison where feasible. Pre-register the outcome, minimum worthwhile difference, pilot duration and stopping rule after obtaining baseline variance. Study net settled RM per eligible visitor after fees, refunds and displaced gifts. Also measure raw bonus use, matched bill completion, concentration by rescue, checkout abandonment, verification time and disputes. Follow all challenges through expiry and refunds. Do not count a sponsor dollar twice or describe earlier payout as new income.
 

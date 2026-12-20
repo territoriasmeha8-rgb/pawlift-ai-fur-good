@@ -206,3 +206,17 @@ dialog .section{margin-top:14px}
 #decision h3{font-size:clamp(23px,3vw,32px)}
 .stress{max-width:470px}
 @media(max-width:440px){.seg button{font-size:12px}.studyCells .stat{padding:12px 6px}.studyCells{gap:5px}.studyCells .stat strong{font-size:17px}.capNote{font-size:13px}}
+#external{scroll-margin-top:20px}
+#external .over{margin:0}
+#external h2{margin-top:14px}
+#external table{margin-top:10px}
+#external tbody tr:last-child{font-weight:bold;color:var(--green)}
+.fieldWell{padding:20px;background:#faf8f5;border:1px solid var(--line);border-radius:16px}
+.fieldPick{background:#ece8f3;margin:10px 0 22px}
+.fieldPick button{font-size:16px;color:var(--plum)}
+.fieldLine{margin:12px 0;font-size:15px}
+.fieldLine b{font-size:18px}
+.fieldTrack{border-radius:7px;height:12px;background:#e9e4e0;margin-top:5px}
+.fieldTrack div{height:100%;border-radius:7px;background:var(--purple)}
+.fieldTrack .observed{background:var(--green)}
+@media(max-width:440px){.fieldWell{padding:14px}.fieldLine{font-size:14px}.fieldLine b{font-size:15px}}

@@ -219,7 +219,7 @@ function evidence(){
   const r=metrics.forecast.transfer,p=metrics.policy
   const bars=[[L('Constant','Tetap'),r.constant],[L('Target only','Sasaran'),r.threshold],[L('Target + time','Sasaran + masa'),r.time],[L('PawLift','PawLift'),r.forest]]
   const rows=[['even',L('Equal split','Agihan sama')],['soonest',L('Soonest first','Terawal')],['greedy',L('Bonus per RM','Bonus per RM')],['now',L('Most now','Maksimum kini')],['protect',L('Protect pledges','Lindungi tajaan')]]
-  $('#main').innerHTML=intro(L('Evidence  /  Simulation study','Kajian  /  Simulasi'),L('What did the model change?','Apakah kesan model?'),L('31 published Malaysian vet bill amounts set the scale. Donor behavior, sponsor contracts and outcomes are synthetic.','31 nilai bil veterinar Malaysia menjadi rujukan. Tingkah laku penderma, kontrak dan hasil ialah simulasi.'))+
+  $('#main').innerHTML=intro(L('Evidence  /  Simulation and historical data','Kajian  /  Simulasi dan data sejarah'),L('What did the model change?','Apakah kesan model?'),L('31 published Malaysian vet bill amounts set the scale. The two studies below simulate donor and sponsor behavior. A separate Goteo test checks real gift arrivals.','31 nilai bil veterinar Malaysia menjadi rujukan. Dua kajian di bawah menggunakan simulasi penderma dan penaja. Ujian Goteo mengkaji rekod derma sebenar.'))+
   '<div class="split"><article class="box"><h3>'+L('Predicting unused pledges','Ramalan tajaan luput')+'</h3><p class="sub">'+L('Brier score on 9,031 held-out challenges. Lower means smaller probability errors.','Skor Brier bagi 9,031 cabaran ujian. Lebih rendah bermakna ralat lebih kecil.')+'</p><div class="section">'+
   bars.map(([n,v])=>'<div class="barline">'+n+'<span style="width:'+v*400+'%"></span><b>'+v.toFixed(3)+'</b></div>').join('')+'</div><hr><p class="prose">'+L('16 trees estimate the distribution of gifts still to come. Each tree learns its splits and probabilities from separate samples. The planner checks every feasible spend level for each bill.','16 pepohon menganggar taburan derma akan datang. Setiap pepohon mempelajari cabang dan kebarangkalian daripada sampel berlainan. Perancang menyemak setiap tahap derma bagi setiap bil.')+'</p><div class="note">'+
   L('Calibration error rose from 2.0 to 21.3 percentage points when future traffic tripled unexpectedly. Use Most now if conditions change.','Ralat penentukuran meningkat daripada 2.0 kepada 21.3 mata peratusan apabila trafik meningkat tiga kali ganda. Gunakan Maksimum kini apabila keadaan berubah.')+'</div></article>'+
@@ -227,7 +227,7 @@ function evidence(){
   '<table><tr><th>'+L('Method','Kaedah')+'</th><th>'+L('Now','Kini')+'</th><th>'+L('Extra','Tambahan')+'</th></tr>'+
   rows.map(([k,n])=>'<tr><td>'+n+'</td><td>'+p[k][0].toFixed(2)+'</td><td>'+p[k][1].toFixed(2)+'</td></tr>').join('')+'</table><p class="prose">'+
   L('Protect preserved RM0.97 more per board than Most now on average (95% bootstrap interval RM0.61–1.32). They tied 91.7% of the time. Protect closed fewer bills immediately.','Lindungi mengekalkan tambahan RM0.97 secara purata berbanding Maksimum kini (selang bootstrap 95% RM0.61–1.32). Keputusan sama dalam 91.7% kes. Lebih sedikit bil selesai serta-merta.')+'</p></article></div>'+
-  decisionStudy()+ablation()+'<div class="box section"><h3>'+L('Monthly scenario · 1,000 active users','Senario bulanan · 1,000 pengguna aktif')+'</h3><p class="sub">'+L('Adjust the assumptions. No observed conversion rate or committed sponsors.','Ubah andaian. Tiada kadar penukaran sebenar atau penaja terikat.')+'</p><div class="split section"><form id="cost" class="formgrid">'+
+  fieldStudy()+decisionStudy()+ablation()+'<div class="box section"><h3>'+L('Monthly scenario · 1,000 active users','Senario bulanan · 1,000 pengguna aktif')+'</h3><p class="sub">'+L('Adjust the assumptions. No observed conversion rate or committed sponsors.','Ubah andaian. Tiada kadar penukaran sebenar atau penaja terikat.')+'</p><div class="split section"><form id="cost" class="formgrid">'+
   field('donors',L('Donors per 1,000','Penderma per 1,000'),20,0,1000)+field('gift',L('Mean gift (RM)','Purata derma (RM)'),25,5,500,5)+field('pool',L('Sponsor pool (RM)','Dana tajaan (RM)'),300,0,100000)+field('use',L('Pool released (%)','Dana digunakan (%)'),80,0,100)+field('fixed',L('Monthly operating cost (RM)','Kos operasi bulanan (RM)'),100,0,100000)+field('bills',L('Total bill capacity (RM)','Had jumlah bil (RM)'),1000,0,1000000)+'</form><div id="math" aria-live="polite"></div></div><hr><p class="caption">'+
   L('The static demo runs locally without paid inference. One domestic card payment per donor at 3% + RM1, sponsor transfer assumed free. Operating cost is a scenario input. Assumes fresh offers and sufficient eligible pledges. Excludes disputes and tax.','Demo statik berjalan tanpa inferens berbayar. Satu bayaran kad tempatan setiap penderma pada 3% + RM1, pindahan tajaan diandaikan percuma. Kos operasi ialah andaian. Tawaran baharu yang mencukupi diandaikan. Pertikaian dan cukai dikecualikan.')+'</p></div>'+
   '<p class="caption section">'+L('Sources','Sumber')+' · <a href="https://pawsitivevibesborneo.com/fundraisers/" target="_blank" rel="noopener noreferrer">Pawsitive Vibes Kuching</a> · <a href="https://stripe.com/en-my/payments/pricing" target="_blank" rel="noopener noreferrer">Stripe Malaysia</a> · <a href="https://developers.cloudflare.com/pages/functions/pricing/" target="_blank" rel="noopener noreferrer">Cloudflare Pages</a></p>'
@@ -264,6 +264,7 @@ document.addEventListener('click',e=>{
   const a=el.dataset.a, i=Number(a.replace(/\D/g,'')),d=$('#dialog')
   if(a==='confirm'){pay();return}
   if(a==='export'){exportLedger();return}
+  if(a.startsWith('bucket')){chooseField(i);return}
   if(a.startsWith('stress')){stressResult(i);return}
   if(a==='future'){future();return}
   if(a==='none'||a==='likely'||a==='full'){future(a);return}
@@ -294,7 +295,8 @@ document.addEventListener('click',e=>{
 })
 function startApp(){init();if(location.hash==='#limit')mode='limit';render();if(location.hash==='#event'&&innerWidth>840)openBoard()
   if(location.hash==='#replay')future()
-  if(location.hash==='#evidence'){tab='results';render()}
+  if(['#evidence','#external'].includes(location.hash)){tab='results';render()}
+  if(location.hash==='#external')document.fonts.ready.then(()=>$('#external')?.scrollIntoView())
   if(location.hash==='#report'){tab='history';render()}
 }
 function openBoard(){

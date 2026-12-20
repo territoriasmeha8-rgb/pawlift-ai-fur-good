@@ -4,6 +4,12 @@ A donation planner for rescue clinics. Pick a budget, choose the pets and compar
 
 [Live app](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/) · [Try the RM5 limit](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#limit) · [Replay one decision](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#replay) · [Evidence](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#evidence) · [Kaggle notebook](https://www.kaggle.com/code/aleksamirkhanyan/pawlift-forecasting-and-routing-rescue-pledges) · [Browser checks](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/checks.html)
 
+## Does the forecast travel?
+
+[Compare forecasts with real records](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#external) · [Notebook](FieldCheck.ipynb) · [Method and data](FIELD.md)
+
+The existing forest predicted whether the next 24 hours would have zero gifts on Goteo, a civic crowdfunding platform. Across 584 observations from 146 later campaigns, Brier error was **0.2068** versus **0.2148** for a gift count rule and **0.2343** for the historical average. A comparison against logistic regression was inconclusive. The check covers timing only. All rescue outcomes and payments remain simulated.
+
 ## Try it
 
 Open `index.html` in a modern browser. All page assets and the trained model are embedded. No server, keys, account, CDN or package installation is needed.
@@ -13,7 +19,7 @@ Open `index.html` in a modern browser. All page assets and the trained model are
 3. **Review gift** and simulate. Oyen’s invoice closes. See balances in **Receipts** and save a plain-text record. A second gift cannot repeat a released bonus. Reload to clear this session.
 4. In **Rescue desk**, try a bill of RM200 with RM60 left, a RM20 target, a RM30 bonus, four gifts in 24 hours, two in six hours, and two hours remaining. Change the hours to 36. Apply the case, then choose it alone. Try a gift of RM100. Only RM30 fits.
 5. Switch between English and Bahasa Melayu in the main app. The wide-screen **Event view** is a separate English demonstration for a presentation or adoption drive. It starts with fresh data and discards its independent session on exit. On desktop the fragment `#event` opens it directly. The narrated walkthrough shows the main planner, where all three choices are available. The event display keeps the two original strategies.
-6. **Evidence** contains the forecast results and a scenario calculator. The estimates reflect synthetic behavior. They do not predict donations to a real rescue.
+6. **Evidence** contains the forecast results and a scenario calculator. The planner uses synthetic behavior. A separate section tests the zero-gift probability against historical observations.
 
 7. In **What if others give later?**, compare **No one**, **Likely targets** and **All targets**. Change one pet’s future support to see exactly which bonuses depend on this donor. These hypothetical inputs leave balances untouched.
 8. After a simulated payment, open **Receipts**. Reconcile the sponsor reserve and export a CSV. Editing a case archives it and returns its unused reserve in the simulation. Each replacement receives a fresh bill ID.
@@ -56,10 +62,11 @@ The build embeds the exported model and metrics. Regenerate both together. Minor
 
 Publish the static file `index.html` on a free static host. For this GitHub Pages release use the main branch and its root. Keep checks.html alongside index.html to run the optional browser suite. Serve over HTTPS, keep the link stable through judging and test it in a signed-out tab. Do not enable payments on a client-only page. This is a project demonstration.
 
-The page is about 0.64 MB uncompressed, or 0.64 GB for 1,000 first loads. The first release was 3.66 MB. Encoding the original portraits as WebP and sharing the same embedded fonts between views reduced the payload by about 83%. The original PNG is kept for provenance and is never fetched by the app. Browser inference uses no paid service. [Cloudflare Pages static asset pricing](https://developers.cloudflare.com/pages/functions/pricing/) and [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) support a zero-hosting-cost demo within applicable terms. The fee illustration uses [Stripe Malaysia domestic card pricing](https://stripe.com/en-my/payments/pricing). These are planning assumptions. The [pilot notes](PILOT.md) describe authorizations and costs excluded from the static demo.
+The page is about 0.65 MB uncompressed, or 0.65 GB for 1,000 first loads. The first release was 3.66 MB. Encoding the original portraits as WebP and sharing the same embedded fonts between views reduced the payload by about 83%. The original PNG is kept for provenance and is never fetched by the app. Browser inference uses no paid service. [Cloudflare Pages static asset pricing](https://developers.cloudflare.com/pages/functions/pricing/) and [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) support a zero-hosting-cost demo within applicable terms. The fee illustration uses [Stripe Malaysia domestic card pricing](https://stripe.com/en-my/payments/pricing). These are planning assumptions. The [pilot notes](PILOT.md) describe authorizations and costs excluded from the static demo.
 
 ## Sources and credits
 
+- Senabre Hidalgo and Rodríguez, [Goteo.org data](https://doi.org/10.7910/DVN/KTIX3D), Harvard Dataverse v3.0. [External evaluation, attribution and replication](FIELD.md).
 - Andy Koh, Addison Howard and Martyna Plomecka. [PetFinder.my – AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good), Kaggle, 2026.
 - [Pawsitive Vibes Kuching](https://pawsitivevibesborneo.com/fundraisers/), accessed 20 December 2026. Only 31 public invoice amounts are used. No affiliation, fundraising relationship or endorsement is implied.
 - [Karlan & List (2007)](https://doi.org/10.1257/aer.97.5.1774) motivates testing matching offers. No estimated effect is transferred to these scenarios.

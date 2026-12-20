@@ -11,7 +11,7 @@ button:disabled{opacity:.6}iframe{display:block;border:none;height:844px}#viewpo
 <body>
 <a href="./">← PawLift</a>
 <h1>Browser checks</h1>
-<p>Test both languages, the RM5 limit, the replay, gift review, sponsor balances and monthly costs at seven screen widths. Every test starts a separate simulation. Your existing demo stays untouched. These checks run in your browser and send no results to a server.</p>
+<p>Test both languages, the RM5 limit, the Goteo check, the replay, gift review, sponsor balances and monthly costs at seven screen widths. Every test starts a separate simulation. Your existing demo stays untouched. These checks run in your browser and send no results to a server.</p>
 <button id="run">Run checks</button>
 <p aria-live="polite" id="status">Ready</p><ol id="results"></ol><div id="viewport"></div>
 <script>
@@ -73,11 +73,17 @@ async function check(width){
   see('#main','One gift')
   click('history');see('main','PL-05');see('main','Replaced')
   click('results');layout('Evidence');see('#math','RM605.00')
+  see('#external','0.2068');see('#fieldBars','52.2%')
+  for(const [i,value] of ['52.2%','43.8%','30.6%','14.9%'].entries()){
+    click('bucket'+i);see('#fieldBars',value);layout('Goteo '+i)
+    check(get('.fieldPick [aria-pressed=true]').dataset.a==='bucket'+i,'Wrong group selected')
+  }
   click('stress2');see('#stressOutcome','+0.091');see('#stressOutcome','−0.194')
   click('stress3');see('#stressOutcome','−0.034');layout('Displacement')
   input('[name=bills]',100);see('#math','exceed')
   input('[name=bills]',1000);input('[name=donors]',0);see('#math','RM-100.00')
   click('lang');layout('BM evidence');see('main','Adakah ramalan membantu')
+  click('bucket3');see('#fieldBars','26 daripada 175');layout('BM Goteo')
   click('history');layout('BM receipts');click('give');layout('BM donor view')
   click('reset');click('restart');click('future');layout('BM replay');see('#outcome','RM30 lagi')
   click('now');click('lang');click('case0');click('only0');see('#quote','RM20 stays with you')

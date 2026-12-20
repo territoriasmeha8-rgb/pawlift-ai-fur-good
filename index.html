@@ -213,6 +213,20 @@ dialog .section{margin-top:14px}
 #decision h3{font-size:clamp(23px,3vw,32px)}
 .stress{max-width:470px}
 @media(max-width:440px){.seg button{font-size:12px}.studyCells .stat{padding:12px 6px}.studyCells{gap:5px}.studyCells .stat strong{font-size:17px}.capNote{font-size:13px}}
+#external{scroll-margin-top:20px}
+#external .over{margin:0}
+#external h2{margin-top:14px}
+#external table{margin-top:10px}
+#external tbody tr:last-child{font-weight:bold;color:var(--green)}
+.fieldWell{padding:20px;background:#faf8f5;border:1px solid var(--line);border-radius:16px}
+.fieldPick{background:#ece8f3;margin:10px 0 22px}
+.fieldPick button{font-size:16px;color:var(--plum)}
+.fieldLine{margin:12px 0;font-size:15px}
+.fieldLine b{font-size:18px}
+.fieldTrack{border-radius:7px;height:12px;background:#e9e4e0;margin-top:5px}
+.fieldTrack div{height:100%;border-radius:7px;background:var(--purple)}
+.fieldTrack .observed{background:var(--green)}
+@media(max-width:440px){.fieldWell{padding:14px}.fieldLine{font-size:14px}.fieldLine b{font-size:15px}}
 </style></head>
 <body>
 <header><div class="frame top" id="top"></div></header>
@@ -418,6 +432,168 @@ const validation={
   }
 }
 ;
+const fieldData=[
+[0, 0, 0, 88074, 490, 325],
+[0, 1, 0, 64720, 179, 78],
+[0, 1, 1, 64518, 71, 27],
+[0, 2, 0, 45512, 80, 21],
+[0, 2, 1, 44300, 56, 16],
+[0, 2, 2, 43041, 21, 6],
+[0, 3, 0, 33519, 38, 9],
+[0, 3, 1, 30821, 35, 4],
+[0, 3, 2, 31821, 23, 6],
+[0, 3, 3, 31821, 4, 2],
+[0, 4, 0, 25768, 19, 2],
+[0, 4, 1, 25859, 30, 7],
+[0, 4, 2, 27945, 12, 2],
+[0, 4, 3, 27945, 3, 1],
+[0, 4, 4, 25960, 2, 0],
+[0, 5, 0, 19411, 5, 1],
+[0, 5, 1, 19534, 14, 0],
+[0, 5, 2, 16766, 17, 1],
+[0, 5, 3, 16435, 6, 0],
+[0, 5, 4, 15878, 2, 0],
+[0, 5, 5, 15878, 1, 0],
+[0, 6, 0, 18345, 1, 0],
+[0, 6, 1, 18468, 7, 1],
+[0, 6, 2, 15869, 8, 1],
+[0, 6, 3, 14957, 4, 0],
+[0, 6, 4, 14817, 4, 0],
+[0, 6, 5, 14817, 1, 0],
+[0, 7, 0, 13119, 1, 0],
+[0, 7, 1, 13119, 7, 1],
+[0, 7, 2, 13705, 6, 1],
+[0, 7, 3, 12922, 8, 1],
+[0, 7, 4, 12809, 3, 0],
+[0, 7, 5, 12809, 1, 0],
+[0, 7, 6, 12809, 1, 0],
+[0, 8, 0, 11086, 1, 0],
+[0, 8, 1, 11086, 4, 0],
+[0, 8, 2, 11460, 3, 0],
+[0, 8, 3, 10596, 4, 0],
+[0, 8, 4, 10492, 2, 0],
+[0, 8, 6, 10492, 1, 0],
+[0, 9, 0, 11002, 2, 0],
+[0, 9, 1, 11002, 2, 1],
+[0, 9, 2, 10975, 4, 0],
+[0, 9, 4, 10157, 1, 0],
+[0, 10, 0, 9853, 1, 1],
+[0, 10, 2, 10787, 2, 0],
+[0, 10, 3, 10539, 2, 0],
+[0, 10, 4, 9364, 2, 0],
+[0, 10, 5, 9364, 3, 0],
+[0, 10, 6, 9364, 1, 0],
+[0, 11, 1, 8272, 1, 0],
+[0, 11, 2, 9106, 1, 0],
+[0, 11, 3, 8907, 1, 0],
+[0, 11, 6, 8420, 1, 0],
+[0, 12, 1, 8272, 1, 0],
+[0, 12, 6, 7585, 1, 0],
+[0, 13, 2, 6124, 2, 0],
+[0, 13, 3, 6124, 3, 0],
+[0, 13, 4, 5680, 1, 0],
+[0, 13, 6, 5680, 1, 0],
+[0, 14, 4, 5489, 1, 0],
+[0, 14, 5, 5258, 1, 0],
+[0, 15, 6, 3941, 2, 0],
+[0, 16, 6, 4038, 1, 0],
+[0, 17, 3, 4536, 2, 0],
+[0, 17, 12, 4903, 1, 0],
+[0, 18, 1, 5942, 1, 0],
+[0, 18, 2, 4476, 1, 0],
+[0, 18, 7, 4574, 1, 0],
+[0, 18, 8, 4574, 1, 0],
+[0, 21, 11, 4831, 1, 0],
+[0, 23, 6, 4133, 1, 0],
+[0, 23, 7, 4751, 1, 0],
+[0, 24, 5, 4264, 1, 0],
+[0, 24, 9, 4882, 1, 0],
+[0, 25, 9, 4882, 1, 0],
+[0, 26, 3, 5512, 1, 0],
+[0, 26, 14, 5536, 1, 0],
+[0, 28, 8, 5651, 1, 0],
+[0, 28, 9, 5651, 1, 0],
+[0, 32, 8, 5624, 1, 0],
+[0, 33, 11, 5744, 1, 0],
+[0, 33, 12, 5744, 1, 0],
+[0, 36, 13, 5744, 1, 0],
+[0, 44, 19, 5744, 1, 0],
+[0, 44, 21, 5744, 1, 0],
+[0, 60, 6, 5188, 1, 0],
+[0, 60, 15, 5744, 1, 0],
+[0, 60, 16, 5744, 1, 0],
+[0, 60, 60, 5744, 1, 0],
+[1, 0, 0, 88074, 209, 109],
+[1, 1, 0, 64720, 83, 44],
+[1, 1, 1, 64518, 45, 12],
+[1, 2, 0, 45512, 27, 10],
+[1, 2, 1, 44300, 31, 8],
+[1, 2, 2, 43041, 14, 4],
+[1, 3, 0, 33519, 22, 6],
+[1, 3, 1, 30821, 15, 3],
+[1, 3, 2, 31821, 7, 2],
+[1, 3, 3, 31821, 2, 0],
+[1, 4, 0, 25768, 10, 3],
+[1, 4, 1, 25859, 7, 0],
+[1, 4, 2, 27945, 6, 0],
+[1, 4, 3, 27945, 2, 0],
+[1, 4, 4, 25960, 1, 0],
+[1, 5, 0, 19411, 5, 1],
+[1, 5, 1, 19534, 6, 2],
+[1, 5, 2, 16766, 6, 1],
+[1, 5, 3, 16435, 4, 0],
+[1, 5, 4, 15878, 4, 2],
+[1, 6, 0, 18345, 2, 0],
+[1, 6, 1, 18468, 2, 0],
+[1, 6, 2, 15869, 3, 1],
+[1, 6, 3, 14957, 4, 0],
+[1, 6, 5, 14817, 2, 0],
+[1, 7, 0, 13119, 3, 1],
+[1, 7, 2, 13705, 3, 0],
+[1, 7, 3, 12922, 3, 2],
+[1, 7, 4, 12809, 2, 0],
+[1, 8, 1, 11086, 2, 1],
+[1, 8, 2, 11460, 2, 1],
+[1, 8, 3, 10596, 2, 0],
+[1, 8, 4, 10492, 2, 0],
+[1, 8, 5, 10492, 1, 0],
+[1, 8, 6, 10492, 1, 0],
+[1, 9, 0, 11002, 1, 0],
+[1, 9, 1, 11002, 1, 0],
+[1, 9, 2, 10975, 3, 0],
+[1, 9, 3, 10261, 3, 0],
+[1, 9, 4, 10157, 2, 0],
+[1, 9, 8, 10175, 1, 0],
+[1, 10, 4, 9364, 2, 0],
+[1, 10, 5, 9364, 1, 0],
+[1, 11, 2, 9106, 2, 0],
+[1, 11, 3, 8907, 2, 0],
+[1, 11, 4, 8420, 1, 0],
+[1, 12, 3, 8072, 1, 0],
+[1, 12, 4, 7585, 2, 0],
+[1, 12, 7, 8019, 1, 0],
+[1, 12, 8, 8019, 1, 0],
+[1, 14, 1, 6782, 1, 0],
+[1, 14, 2, 5933, 1, 0],
+[1, 14, 8, 5692, 1, 0],
+[1, 15, 2, 5046, 2, 0],
+[1, 17, 7, 4605, 1, 0],
+[1, 18, 3, 4476, 1, 0],
+[1, 19, 7, 4584, 1, 0],
+[1, 19, 8, 4584, 1, 0],
+[1, 19, 9, 4584, 1, 0],
+[1, 19, 13, 4867, 1, 0],
+[1, 22, 5, 4133, 1, 0],
+[1, 22, 7, 4751, 1, 0],
+[1, 24, 6, 4264, 1, 0],
+[1, 26, 14, 5536, 1, 0],
+[1, 27, 14, 5771, 1, 0],
+[1, 30, 16, 5744, 1, 0],
+[1, 34, 9, 5624, 1, 0],
+[1, 34, 10, 5744, 1, 0],
+[1, 42, 9, 5624, 1, 0]
+]
+;
 /* Integer money in RM5 units. Identical thresholds, splits and ties to analysis/pawlift.py. */
 const Engine=(()=>{
   function check(c){
@@ -471,6 +647,56 @@ const Engine=(()=>{
   return {check,predict,score,plan,commit}
 })()
 if(typeof module!=='undefined')module.exports=Engine
+;
+// Aggregate rows only. Replay the shipped model locally. Each row can represent many days.
+function fieldScores(){
+  const blank=()=>({n:0,quiet:0,sum:0}),training=Array.from({length:4},blank),groups=Array.from({length:4},blank)
+  const all=blank(),loss=[0,0,0]
+  for(const [split,day,recent,ref,n,quiet] of fieldData){
+    if(split)continue
+    for(const item of [all,training[Math.min(3,day)]]){item.n+=n;item.quiet+=quiet}
+  }
+  for(const [split,day,recent,ref,n,quiet] of fieldData){
+    if(!split)continue
+    const k=Math.min(3,day),group=groups[k],prior=training[k]
+    const c={day,recent,hours:24,gap:2,target:1,bonus:1}
+    const p=Engine.predict(c,trees)[1]/Q
+    group.sum+=n*p;group.quiet+=quiet;group.n+=n
+    const estimates=[all.quiet/all.n,(prior.quiet+1)/(prior.n+2),p]
+    estimates.forEach((v,i)=>loss[i]+=quiet*(1-v)**2+(n-quiet)*v**2)
+  }
+  const total=groups.reduce((s,g)=>s+g.n,0)
+  return {groups,brier:loss.map(x=>x/total)}
+}
+const fieldPct=v=>(v*100).toFixed(1)+'%'
+function fieldBars({n,quiet,sum}){
+  const line=(name,v,cls)=>'<div class="fieldLine"><div class="row"><span>'+name+'</span><b>'+fieldPct(v)+'</b></div><div class="fieldTrack" aria-hidden="true"><div class="'+cls+'" style="width:'+fieldPct(v)+'"></div></div></div>'
+  return '<p class="sectionTitle">'+L('Chance of no gifts in the next 24 hours','Peluang tiada derma dalam 24 jam seterusnya')+'</p>'+
+    line(L('PawLift forecast','Ramalan PawLift'),sum/n,'forecast')+line(L('Observed on Goteo','Rekod Goteo'),quiet/n,'observed')+
+    '<p class="caption">'+L(quiet+' of '+n+' matching days had no new gift.',quiet+' daripada '+n+' hari dalam kumpulan ini tiada derma baharu.')+'</p>'
+}
+function chooseField(i){
+  const group=fieldScores().groups[i]
+  if(!group)return
+  document.querySelectorAll('.fieldPick button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  $('#fieldBars').innerHTML=fieldBars(group)
+}
+function fieldStudy(){
+  const {groups,brier}=fieldScores()
+  const headings=[L('Historical average','Purata sejarah'),L('Gift count rule','Peraturan bilangan derma'),'PawLift']
+  const repo='https://github.com/territoriasmeha8-rgb/pawlift-ai-fur-good/blob/main/'
+  const link=(file,label)=>'<a href="'+repo+file+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
+  return '<article class="box section" id="external"><div class="row wrap"><div class="over">'+L('External test  /  Goteo civic crowdfunding','Ujian luaran  /  Pendanaan awam Goteo')+'</div>'+btn('give',L('Try the planner','Cuba perancang'),'link')+'</div>'+
+    '<h2>'+L('Can PawLift spot a quiet day?','Bolehkah PawLift meramal hari tanpa derma?')+'</h2>'+
+    '<p class="sub">'+L('We tested the same model on 584 days from 146 later campaigns. Select how many gifts arrived in the previous 24 hours.','Kami menguji model yang sama pada 584 hari daripada 146 kempen terkemudian. Pilih bilangan derma dalam 24 jam sebelumnya.')+'</p>'+
+    '<div class="split section"><div class="fieldWell"><div class="sectionTitle" id="fieldLabel">'+L('Gifts in the previous 24 hours','Derma dalam 24 jam sebelumnya')+'</div>'+
+    '<div class="variants fieldPick" role="group" aria-labelledby="fieldLabel">'+['0','1','2','3+'].map((v,i)=>btn('bucket'+i,v,'','aria-pressed="'+(i===0)+'"')).join('')+'</div>'+
+    '<div id="fieldBars" aria-live="polite" aria-atomic="true">'+fieldBars(groups[0])+'</div></div>'+
+    '<div><h3>'+L('All 584 forecasts','Kesemua 584 ramalan')+'</h3><p class="sub">'+L('Lower Brier scores mean smaller errors. Both comparisons use 310 earlier campaigns.','Skor Brier yang rendah bermakna ralat lebih kecil. Kedua-dua kaedah perbandingan menggunakan 310 kempen terdahulu.')+'</p>'+
+    '<table><thead><tr><th>'+L('Method','Kaedah')+'</th><th>Brier</th></tr></thead><tbody>'+headings.map((h,i)=>'<tr><td>'+h+'</td><td>'+brier[i].toFixed(4)+'</td></tr>').join('')+'</tbody></table>'+
+    '<div class="note">'+L('The model beat a simple gift count rule. Its lead over logistic regression was uncertain. This test covers gift arrivals only. Rescue revenue and sponsor payouts still need a pilot.','Model mengatasi peraturan bilangan derma. Kelebihannya berbanding regresi logistik masih belum pasti. Ujian ini hanya menilai penerimaan derma. Hasil kutipan dan bayaran penaja masih memerlukan kajian rintis.')+'</div></div></div>'+
+    '<p class="caption section">'+L('Recomputed in your browser from grouped records.','Dikira semula dalam pelayar anda daripada rekod berkumpulan.')+' · '+link('FieldCheck.ipynb',L('Run the notebook','Jalankan buku nota'))+' · '+link('FIELD.md',L('Methods and source data','Kaedah dan sumber data'))+'</p></article>'
+}
 ;
 /* A comparison only. One money unit = RM5. Uses PawLift's existing Engine. */
 function comparePledges(engine, trees, input, cap) {
@@ -944,7 +1170,7 @@ function evidence(){
   const r=metrics.forecast.transfer,p=metrics.policy
   const bars=[[L('Constant','Tetap'),r.constant],[L('Target only','Sasaran'),r.threshold],[L('Target + time','Sasaran + masa'),r.time],[L('PawLift','PawLift'),r.forest]]
   const rows=[['even',L('Equal split','Agihan sama')],['soonest',L('Soonest first','Terawal')],['greedy',L('Bonus per RM','Bonus per RM')],['now',L('Most now','Maksimum kini')],['protect',L('Protect pledges','Lindungi tajaan')]]
-  $('#main').innerHTML=intro(L('Evidence  /  Simulation study','Kajian  /  Simulasi'),L('What did the model change?','Apakah kesan model?'),L('31 published Malaysian vet bill amounts set the scale. Donor behavior, sponsor contracts and outcomes are synthetic.','31 nilai bil veterinar Malaysia menjadi rujukan. Tingkah laku penderma, kontrak dan hasil ialah simulasi.'))+
+  $('#main').innerHTML=intro(L('Evidence  /  Simulation and historical data','Kajian  /  Simulasi dan data sejarah'),L('What did the model change?','Apakah kesan model?'),L('31 published Malaysian vet bill amounts set the scale. The two studies below simulate donor and sponsor behavior. A separate Goteo test checks real gift arrivals.','31 nilai bil veterinar Malaysia menjadi rujukan. Dua kajian di bawah menggunakan simulasi penderma dan penaja. Ujian Goteo mengkaji rekod derma sebenar.'))+
   '<div class="split"><article class="box"><h3>'+L('Predicting unused pledges','Ramalan tajaan luput')+'</h3><p class="sub">'+L('Brier score on 9,031 held-out challenges. Lower means smaller probability errors.','Skor Brier bagi 9,031 cabaran ujian. Lebih rendah bermakna ralat lebih kecil.')+'</p><div class="section">'+
   bars.map(([n,v])=>'<div class="barline">'+n+'<span style="width:'+v*400+'%"></span><b>'+v.toFixed(3)+'</b></div>').join('')+'</div><hr><p class="prose">'+L('16 trees estimate the distribution of gifts still to come. Each tree learns its splits and probabilities from separate samples. The planner checks every feasible spend level for each bill.','16 pepohon menganggar taburan derma akan datang. Setiap pepohon mempelajari cabang dan kebarangkalian daripada sampel berlainan. Perancang menyemak setiap tahap derma bagi setiap bil.')+'</p><div class="note">'+
   L('Calibration error rose from 2.0 to 21.3 percentage points when future traffic tripled unexpectedly. Use Most now if conditions change.','Ralat penentukuran meningkat daripada 2.0 kepada 21.3 mata peratusan apabila trafik meningkat tiga kali ganda. Gunakan Maksimum kini apabila keadaan berubah.')+'</div></article>'+
@@ -952,7 +1178,7 @@ function evidence(){
   '<table><tr><th>'+L('Method','Kaedah')+'</th><th>'+L('Now','Kini')+'</th><th>'+L('Extra','Tambahan')+'</th></tr>'+
   rows.map(([k,n])=>'<tr><td>'+n+'</td><td>'+p[k][0].toFixed(2)+'</td><td>'+p[k][1].toFixed(2)+'</td></tr>').join('')+'</table><p class="prose">'+
   L('Protect preserved RM0.97 more per board than Most now on average (95% bootstrap interval RM0.61–1.32). They tied 91.7% of the time. Protect closed fewer bills immediately.','Lindungi mengekalkan tambahan RM0.97 secara purata berbanding Maksimum kini (selang bootstrap 95% RM0.61–1.32). Keputusan sama dalam 91.7% kes. Lebih sedikit bil selesai serta-merta.')+'</p></article></div>'+
-  decisionStudy()+ablation()+'<div class="box section"><h3>'+L('Monthly scenario · 1,000 active users','Senario bulanan · 1,000 pengguna aktif')+'</h3><p class="sub">'+L('Adjust the assumptions. No observed conversion rate or committed sponsors.','Ubah andaian. Tiada kadar penukaran sebenar atau penaja terikat.')+'</p><div class="split section"><form id="cost" class="formgrid">'+
+  fieldStudy()+decisionStudy()+ablation()+'<div class="box section"><h3>'+L('Monthly scenario · 1,000 active users','Senario bulanan · 1,000 pengguna aktif')+'</h3><p class="sub">'+L('Adjust the assumptions. No observed conversion rate or committed sponsors.','Ubah andaian. Tiada kadar penukaran sebenar atau penaja terikat.')+'</p><div class="split section"><form id="cost" class="formgrid">'+
   field('donors',L('Donors per 1,000','Penderma per 1,000'),20,0,1000)+field('gift',L('Mean gift (RM)','Purata derma (RM)'),25,5,500,5)+field('pool',L('Sponsor pool (RM)','Dana tajaan (RM)'),300,0,100000)+field('use',L('Pool released (%)','Dana digunakan (%)'),80,0,100)+field('fixed',L('Monthly operating cost (RM)','Kos operasi bulanan (RM)'),100,0,100000)+field('bills',L('Total bill capacity (RM)','Had jumlah bil (RM)'),1000,0,1000000)+'</form><div id="math" aria-live="polite"></div></div><hr><p class="caption">'+
   L('The static demo runs locally without paid inference. One domestic card payment per donor at 3% + RM1, sponsor transfer assumed free. Operating cost is a scenario input. Assumes fresh offers and sufficient eligible pledges. Excludes disputes and tax.','Demo statik berjalan tanpa inferens berbayar. Satu bayaran kad tempatan setiap penderma pada 3% + RM1, pindahan tajaan diandaikan percuma. Kos operasi ialah andaian. Tawaran baharu yang mencukupi diandaikan. Pertikaian dan cukai dikecualikan.')+'</p></div>'+
   '<p class="caption section">'+L('Sources','Sumber')+' · <a href="https://pawsitivevibesborneo.com/fundraisers/" target="_blank" rel="noopener noreferrer">Pawsitive Vibes Kuching</a> · <a href="https://stripe.com/en-my/payments/pricing" target="_blank" rel="noopener noreferrer">Stripe Malaysia</a> · <a href="https://developers.cloudflare.com/pages/functions/pricing/" target="_blank" rel="noopener noreferrer">Cloudflare Pages</a></p>'
@@ -989,6 +1215,7 @@ document.addEventListener('click',e=>{
   const a=el.dataset.a, i=Number(a.replace(/\D/g,'')),d=$('#dialog')
   if(a==='confirm'){pay();return}
   if(a==='export'){exportLedger();return}
+  if(a.startsWith('bucket')){chooseField(i);return}
   if(a.startsWith('stress')){stressResult(i);return}
   if(a==='future'){future();return}
   if(a==='none'||a==='likely'||a==='full'){future(a);return}
@@ -1019,7 +1246,8 @@ document.addEventListener('click',e=>{
 })
 function startApp(){init();if(location.hash==='#limit')mode='limit';render();if(location.hash==='#event'&&innerWidth>840)openBoard()
   if(location.hash==='#replay')future()
-  if(location.hash==='#evidence'){tab='results';render()}
+  if(['#evidence','#external'].includes(location.hash)){tab='results';render()}
+  if(location.hash==='#external')document.fonts.ready.then(()=>$('#external')?.scrollIntoView())
   if(location.hash==='#report'){tab='history';render()}
 }
 function openBoard(){

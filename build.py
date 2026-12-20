@@ -10,7 +10,8 @@ for a in (here).iterdir():
         css=css.replace('assets/'+a.name,'data:'+mime+';base64,'+base64.b64encode(a.read_bytes()).decode())
 js='const trees='+read('model.json')+';\nconst metrics='+read('metrics.json')+';\n'
 js+='const validation='+read('replay.json')+';\n'
-for f in ('engine.js','guard.js','impact.js','cases.js','board.js','ui.js','tools.js'):
+js+='const fieldData='+read('field.json')+';\n'
+for f in ('engine.js','field.js','guard.js','impact.js','cases.js','board.js','ui.js','tools.js'):
     js+=read(f)+';\n'
 html=read('shell.html').replace('/*STYLE*/',css).replace('/*SCRIPT*/',js)
 licenses=[read('LICENSE')]+[f.read_text('utf8') for f in sorted((here).glob('*OFL.txt'))]
