@@ -24,7 +24,7 @@ async function check(width,round=false){
     frame.onload=resolve
     frame.onerror=()=>reject(Error('Could not load the app'))
   })
-  frame.src='./index.html'+(round?'#match1-50-30-15-en':'')
+  frame.src='./index.html?rev=6f1138f5'+(round?'#match1-50-30-15-en':'')
   find('viewport').replaceChildren(frame)
   await loaded
   const doc=frame.contentDocument

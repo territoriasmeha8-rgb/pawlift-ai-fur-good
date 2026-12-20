@@ -20,3 +20,14 @@ out=here
 out.mkdir(exist_ok=True)
 (out/'index.html').write_text(html,encoding='utf8')
 print('Standalone page:',len(html.encode('utf8')),'bytes')
+
+# Keep the lightweight browser harness paired with the exact offline app just built.
+# An old iframe response in the browser cache can otherwise outlive a Pages update.
+import re
+from zlib import crc32
+revision = format(crc32(html.encode('utf8')), '08x')
+test_page, edits = re.subn(r"frame\.src='\./index\.html(?:\?rev=[0-9a-f]+)?'",
+                           f"frame.src='./index.html?rev={revision}'", read('checks.html'))
+if edits != 1:
+    raise RuntimeError("Expected one browser test iframe")
+(out/'checks.html').write_text(test_page, encoding='utf8')

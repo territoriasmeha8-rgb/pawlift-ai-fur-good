@@ -6,7 +6,7 @@ A donation planner for rescue clinics. Pick a budget, choose the pets and compar
 
 ## Try a sponsor round
 
-[Plan a round](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#sponsor) · [Open the example donor link](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#match1-50-30-15-en) · [Method, test cases and limits](SPONSOR.md)
+[Watch the 2:41 walkthrough](https://www.youtube.com/watch?v=y8fOsE1XNE0) · [Plan a round](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/?v=6f1138f5#sponsor) · [Open the example donor link](https://territoriasmeha8-rgb.github.io/pawlift-ai-fur-good/#match1-50-30-15-en) · [Method, test cases and limits](SPONSOR.md)
 
 1. A business has RM50. Set the planned gift to **None**. Kopi and Milo get offers totaling RM40. Change the gift to **RM30**. Oyen, Luna and Milo get offers totaling RM50. Without that gift the second set would release an estimated RM7.23.
 2. Choose **Open donor demo**. Try a smaller **RM10** gift. Review the breakdown and simulate. Oyen’s RM20 sponsor bonus is released once.
