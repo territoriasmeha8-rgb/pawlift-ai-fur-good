@@ -71,14 +71,16 @@ function exportLedger(){
   setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 function ablation(){
-  const s=validation.scenarios, f=n=>Number(n).toFixed(2), t=s.steady.tieBreak
+  // Format decimal half-cents consistently with the published study (1.805 -> 1.81).
+  const s=validation.scenarios, t=s.steady.tieBreak
+  const f=new Intl.NumberFormat('en',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false}).format
   const label=[L('Normal','Biasa'),L('Quiet','Perlahan'),L('Surge','Lonjakan'),L('Reversal','Terbalik')]
   const rows=['steady','quiet','surge','reversal'].map((k,i)=>{
     const d=s[k].extraRM
     return '<tr><th scope="row">'+label[i]+'</th>'+['deadline','pace','mostNow','protect'].map(key=>'<td>'+f(d[key])+'</td>').join('')+'</tr>'
   }).join('')
   return '<article class="box section"><div class="row wrap"><h3>'+L('Does the forecast help?','Adakah ramalan membantu?')+'</h3><span class="tag">'+L('Second simulation','Simulasi kedua')+'</span></div>'+
-    '<p class="sub">'+L('10,000 new boards. The same allocator, budgets and future gifts for each method. Here, each channel can receive one gift per hour and all four share an attention shock.','10,000 set kes baharu. Kaedah agihan, bajet dan derma masa depan sama untuk setiap strategi. Setiap saluran boleh menerima satu derma sejam dan keempat-empatnya berkongsi perubahan perhatian.')+'</p>'+
+    '<p class="sub">'+L('10,000 new boards. The same allocator, budgets and future gifts for each method. Here, each channel can receive at most one gift per hour and all four share an attention shock.','10,000 set kes baharu. Kaedah agihan, bajet dan derma masa depan sama untuk setiap strategi. Setiap saluran boleh menerima satu derma sejam dan keempat-empatnya berkongsi perubahan perhatian.')+'</p>'+
     '<div class="split section"><div><h3>'+L('When the immediate bonuses tie','Apabila bonus segera seri')+'</h3><div class="stats">'+stat(L('No forecast','Tanpa ramalan'),rm(f(s.steady.extraRM.immediateOnly)))+stat(L('Forecast breaks ties','Ramalan menentukan seri'),rm(f(s.steady.extraRM.mostNow)))+'</div>'+
     '<p class="prose">'+L('Most now used the forest to break ties. It preserved an extra RM'+f(t.mean)+' per board on average by expiry (paired 95% interval RM'+f(t.low)+'–'+f(t.high)+') without giving up any immediate sponsor money. Outcomes tied on 9,384 boards.','Maksimum kini menggunakan model untuk menentukan seri. Purata tambahan RM'+f(t.mean)+' bagi setiap set apabila tamat tempoh (selang 95% RM'+f(t.low)+'–'+f(t.high)+') tanpa mengurangkan bonus segera. Hasil seri pada 9,384 set.')+'</p></div>'+
     '<div><h3>'+L('Additional sponsor RM by expiry','Tambahan tajaan RM apabila luput')+'</h3><div class="reportScroll" tabindex="0"><table class="ablation"><tr><th>'+L('Traffic','Trafik')+'</th><th>'+L('Deadline','Masa')+'</th><th>'+L('Pace','Kadar')+'</th><th>'+shortName('now')+'</th><th>'+shortName('protect')+'</th></tr>'+rows+'</table></div>'+
